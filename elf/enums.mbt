@@ -26,7 +26,7 @@ pub(all) enum EOsabi {
 pub extend EOsabi with Eq::{equal, not_equal}
 
 ///|
-pub extend EOsabi with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend EOsabi with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend EOsabi with Debug::{to_repr}
@@ -92,7 +92,7 @@ pub(all) enum EType {
 pub extend EType with Eq::{equal, not_equal}
 
 ///|
-pub extend EType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend EType with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend EType with Debug::{to_repr}
@@ -213,7 +213,7 @@ pub(all) enum EMachine {
 pub extend EMachine with Eq::{equal, not_equal}
 
 ///|
-pub extend EMachine with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend EMachine with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend EMachine with Debug::{to_repr}
@@ -409,7 +409,7 @@ pub(all) enum PType {
 pub extend PType with Eq::{equal, not_equal}
 
 ///|
-pub extend PType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend PType with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend PType with Debug::{to_repr}
@@ -468,7 +468,7 @@ pub(all) enum ShType {
 pub extend ShType with Eq::{equal, not_equal}
 
 ///|
-pub extend ShType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend ShType with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend ShType with Debug::{to_repr}
@@ -529,7 +529,7 @@ pub(all) enum PFlag {
 pub extend PFlag with Eq::{equal, not_equal}
 
 ///|
-pub extend PFlag with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend PFlag with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend PFlag with Debug::{to_repr}
@@ -572,7 +572,7 @@ pub(all) enum ShFlag {
 pub extend ShFlag with Eq::{equal, not_equal}
 
 ///|
-pub extend ShFlag with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend ShFlag with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend ShFlag with Debug::{to_repr}

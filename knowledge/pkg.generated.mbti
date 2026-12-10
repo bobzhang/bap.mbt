@@ -191,16 +191,16 @@ pub fn[A, B] Object::cast(ClassEq[A, B], Self[A]) -> Self[B]
 pub fn[K] Object::class_name(Self[K]) -> Name
 pub fn[K] Object::compare(Self[K], Self[K]) -> Int32
 pub fn[K] Object::equal(Self[K], Self[K]) -> Bool
+pub fn[K] Object::ge(Self[K], Self[K]) -> Bool
+pub fn[K] Object::gt(Self[K], Self[K]) -> Bool
 pub fn[K] Object::hash(Self[K]) -> Int32
 pub fn[K] Object::hash_combine(Self[K], Hasher) -> Unit
 pub fn[K] Object::id(Self[K]) -> Int32
 pub fn[K] Object::is_null(Self[K]) -> Bool
+pub fn[K] Object::le(Self[K], Self[K]) -> Bool
+pub fn[K] Object::lt(Self[K], Self[K]) -> Bool
 pub fn[K] Object::not_equal(Self[K], Self[K]) -> Bool
 pub fn[K, S] Object::null(Class[K, S]) -> Self[K]
-pub fn[K] Object::op_ge(Self[K], Self[K]) -> Bool
-pub fn[K] Object::op_gt(Self[K], Self[K]) -> Bool
-pub fn[K] Object::op_le(Self[K], Self[K]) -> Bool
-pub fn[K] Object::op_lt(Self[K], Self[K]) -> Bool
 pub fn[K, S] Object::persistent(Class[K, S]) -> Persistent[Self[K]]
 pub fn[K, S] Object::read(Class[K, S], String) -> Result[Self[K], String]
 pub fn[K] Object::repr(Self[K]) -> String

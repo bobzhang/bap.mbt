@@ -108,26 +108,26 @@ pub fn Expr::context(Self) -> Context
 pub fn Expr::eq(Self, Self) -> Self raise Z3Error
 pub fn Expr::equal(Self, Self) -> Bool
 pub fn Expr::extract(Self, Int32, Int32) -> Self raise Z3Error
+pub fn Expr::ge(Self, Self) -> Bool
+pub fn Expr::gt(Self, Self) -> Bool
 pub fn Expr::hash(Self) -> Int32
 pub fn Expr::hash_combine(Self, Hasher) -> Unit
 pub fn Expr::id(Self) -> Int32
 pub fn Expr::implies(Self, Self) -> Self raise Z3Error
 pub fn Expr::is_bool(Self) -> Bool
 pub fn Expr::is_numeral(Self) -> Bool
+pub fn Expr::le(Self, Self) -> Bool
 pub fn Expr::lnot(Self) -> Self raise Z3Error
 pub fn Expr::logand(Self, Self) -> Self raise Z3Error
 pub fn Expr::logor(Self, Self) -> Self raise Z3Error
 pub fn Expr::logxor(Self, Self) -> Self raise Z3Error
 pub fn Expr::lshr(Self, Self) -> Self raise Z3Error
+pub fn Expr::lt(Self, Self) -> Bool
 pub fn Expr::mul(Self, Self) -> Self raise Z3Error
 pub fn Expr::neg(Self) -> Self raise Z3Error
 pub fn Expr::not(Self) -> Self raise Z3Error
 pub fn Expr::not_equal(Self, Self) -> Bool
 pub fn Expr::numeral_string(Self) -> String?
-pub fn Expr::op_ge(Self, Self) -> Bool
-pub fn Expr::op_gt(Self, Self) -> Bool
-pub fn Expr::op_le(Self, Self) -> Bool
-pub fn Expr::op_lt(Self, Self) -> Bool
 pub fn Expr::or_(Self, Self) -> Self raise Z3Error
 pub fn Expr::output(Self, &Logger) -> Unit
 pub fn Expr::redor(Self) -> Self raise Z3Error

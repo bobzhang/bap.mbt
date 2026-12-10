@@ -90,7 +90,7 @@ pub fn[K, S] Object::persistent(cls : Class[K, S]) -> Persistent[Object[K]] {
 pub extend Object with Eq::{not_equal}
 
 ///|
-pub extend Object with Compare::{op_lt, op_le, op_ge, op_gt}
+pub extend Object with Compare::{lt, le, ge, gt}
 
 ///|
 pub extend Object with Hash::{hash, hash_combine}

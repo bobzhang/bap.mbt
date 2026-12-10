@@ -665,14 +665,14 @@ pub fn Dict::empty() -> Self
 pub fn Dict::equal(Self, Self) -> Bool
 pub fn Dict::filter(Self, (Value) -> Bool) -> Self
 pub fn[T] Dict::find(Self, Tag[T]) -> T?
+pub fn Dict::ge(Self, Self) -> Bool
+pub fn Dict::gt(Self, Self) -> Bool
 pub fn Dict::is_empty(Self) -> Bool
+pub fn Dict::le(Self, Self) -> Bool
 pub fn Dict::length(Self) -> Int32
+pub fn Dict::lt(Self, Self) -> Bool
 pub fn[T] Dict::mem(Self, Tag[T]) -> Bool
 pub fn Dict::not_equal(Self, Self) -> Bool
-pub fn Dict::op_ge(Self, Self) -> Bool
-pub fn Dict::op_gt(Self, Self) -> Bool
-pub fn Dict::op_le(Self, Self) -> Bool
-pub fn Dict::op_lt(Self, Self) -> Bool
 pub fn Dict::output(Self, &Logger) -> Unit
 pub fn[T] Dict::remove(Self, Tag[T]) -> Self
 pub fn[T] Dict::set(Self, Tag[T], T) -> Self
@@ -1904,14 +1904,14 @@ pub fn[T] Value::create(Tag[T], T) -> Self
 pub fn Value::decode(String, String) -> Self?
 pub fn Value::encode(Self) -> (String, String)?
 pub fn Value::equal(Self, Self) -> Bool
+pub fn Value::ge(Self, Self) -> Bool
 pub fn[T] Value::get(Self, Tag[T]) -> T?
 pub fn[T] Value::get_exn(Self, Tag[T]) -> T
+pub fn Value::gt(Self, Self) -> Bool
 pub fn[T] Value::has_tag(Self, Tag[T]) -> Bool
+pub fn Value::le(Self, Self) -> Bool
+pub fn Value::lt(Self, Self) -> Bool
 pub fn Value::not_equal(Self, Self) -> Bool
-pub fn Value::op_ge(Self, Self) -> Bool
-pub fn Value::op_gt(Self, Self) -> Bool
-pub fn Value::op_le(Self, Self) -> Bool
-pub fn Value::op_lt(Self, Self) -> Bool
 pub fn Value::output(Self, &Logger) -> Unit
 pub fn Value::registered_typeids() -> Array[String]
 pub fn[S] Value::switch(Self, ValueMatch[S]) -> S

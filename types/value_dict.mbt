@@ -112,7 +112,7 @@ pub fn Dict::filter(self : Dict, f : (Value) -> Bool) -> Dict {
 }
 
 ///|
-pub extend Dict with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend Dict with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend Dict with Eq::{equal, not_equal}

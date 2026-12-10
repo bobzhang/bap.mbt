@@ -469,13 +469,13 @@ pub(all) struct Loc {
 }
 pub fn Loc::compare(Self, Self) -> Int32
 pub fn Loc::equal(Self, Self) -> Bool
+pub fn Loc::ge(Self, Self) -> Bool
+pub fn Loc::gt(Self, Self) -> Bool
+pub fn Loc::le(Self, Self) -> Bool
+pub fn Loc::lt(Self, Self) -> Bool
 pub fn Loc::merge(Self, Self) -> Self
 pub fn Loc::not_equal(Self, Self) -> Bool
 pub fn Loc::nth_char(Self, Int32) -> Self
-pub fn Loc::op_ge(Self, Self) -> Bool
-pub fn Loc::op_gt(Self, Self) -> Bool
-pub fn Loc::op_le(Self, Self) -> Bool
-pub fn Loc::op_lt(Self, Self) -> Bool
 pub fn Loc::output(Self, &Logger) -> Unit
 pub fn Loc::to_repr(Self) -> @debug.Repr
 pub fn Loc::to_string(Self) -> String
@@ -549,11 +549,11 @@ pub(all) struct Position {
 }
 pub fn Position::compare(Self, Self) -> Int32
 pub fn Position::equal(Self, Self) -> Bool
+pub fn Position::ge(Self, Self) -> Bool
+pub fn Position::gt(Self, Self) -> Bool
+pub fn Position::le(Self, Self) -> Bool
+pub fn Position::lt(Self, Self) -> Bool
 pub fn Position::not_equal(Self, Self) -> Bool
-pub fn Position::op_ge(Self, Self) -> Bool
-pub fn Position::op_gt(Self, Self) -> Bool
-pub fn Position::op_le(Self, Self) -> Bool
-pub fn Position::op_lt(Self, Self) -> Bool
 pub fn Position::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Prim {
@@ -598,11 +598,11 @@ pub(all) struct Range {
 }
 pub fn Range::compare(Self, Self) -> Int32
 pub fn Range::equal(Self, Self) -> Bool
+pub fn Range::ge(Self, Self) -> Bool
+pub fn Range::gt(Self, Self) -> Bool
+pub fn Range::le(Self, Self) -> Bool
+pub fn Range::lt(Self, Self) -> Bool
 pub fn Range::not_equal(Self, Self) -> Bool
-pub fn Range::op_ge(Self, Self) -> Bool
-pub fn Range::op_gt(Self, Self) -> Bool
-pub fn Range::op_le(Self, Self) -> Bool
-pub fn Range::op_lt(Self, Self) -> Bool
 pub fn Range::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
@@ -665,12 +665,12 @@ pub(all) struct Signature {
 }
 pub fn Signature::compare(Self, Self) -> Int32
 pub fn Signature::equal(Self, Self) -> Bool
+pub fn Signature::ge(Self, Self) -> Bool
+pub fn Signature::gt(Self, Self) -> Bool
+pub fn Signature::le(Self, Self) -> Bool
+pub fn Signature::lt(Self, Self) -> Bool
 pub fn Signature::new(Array[Typ], rest? : Typ, Typ) -> Self
 pub fn Signature::not_equal(Self, Self) -> Bool
-pub fn Signature::op_ge(Self, Self) -> Bool
-pub fn Signature::op_gt(Self, Self) -> Bool
-pub fn Signature::op_le(Self, Self) -> Bool
-pub fn Signature::op_lt(Self, Self) -> Bool
 pub fn Signature::output(Self, &Logger) -> Unit
 pub fn Signature::to_repr(Self) -> @debug.Repr
 pub fn Signature::to_string(Self) -> String
@@ -732,12 +732,12 @@ pub(all) enum Typ {
 }
 pub fn Typ::compare(Self, Self) -> Int32
 pub fn Typ::equal(Self, Self) -> Bool
+pub fn Typ::ge(Self, Self) -> Bool
+pub fn Typ::gt(Self, Self) -> Bool
+pub fn Typ::le(Self, Self) -> Bool
+pub fn Typ::lt(Self, Self) -> Bool
 pub fn Typ::mem(Self, Int32) -> Bool
 pub fn Typ::not_equal(Self, Self) -> Bool
-pub fn Typ::op_ge(Self, Self) -> Bool
-pub fn Typ::op_gt(Self, Self) -> Bool
-pub fn Typ::op_le(Self, Self) -> Bool
-pub fn Typ::op_lt(Self, Self) -> Bool
 pub fn Typ::output(Self, &Logger) -> Unit
 pub fn Typ::read(String) -> Self?
 pub fn Typ::to_repr(Self) -> @debug.Repr

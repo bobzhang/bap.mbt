@@ -10,7 +10,7 @@ pub(all) enum EClass {
 pub extend EClass with Eq::{equal, not_equal}
 
 ///|
-pub extend EClass with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend EClass with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend EClass with Debug::{to_repr}
@@ -27,7 +27,7 @@ pub(all) enum EData {
 pub extend EData with Eq::{equal, not_equal}
 
 ///|
-pub extend EData with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend EData with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend EData with Debug::{to_repr}
@@ -64,7 +64,7 @@ pub(all) struct Segment {
 pub extend Segment with Eq::{equal, not_equal}
 
 ///|
-pub extend Segment with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend Segment with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend Segment with Debug::{to_repr}
@@ -90,7 +90,7 @@ pub(all) struct Section {
 pub extend Section with Eq::{equal, not_equal}
 
 ///|
-pub extend Section with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend Section with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend Section with Debug::{to_repr}
@@ -108,7 +108,7 @@ pub(all) struct TableInfo {
 pub extend TableInfo with Eq::{equal, not_equal}
 
 ///|
-pub extend TableInfo with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend TableInfo with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend TableInfo with Debug::{to_repr}
@@ -153,7 +153,7 @@ pub(all) struct Elf {
 pub extend Elf with Eq::{equal, not_equal}
 
 ///|
-pub extend Elf with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend Elf with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend Elf with Debug::{to_repr}

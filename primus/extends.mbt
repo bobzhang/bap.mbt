@@ -4,7 +4,7 @@
 pub extend Descriptor with Debug::{to_repr}
 
 ///|
-pub extend Descriptor with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Descriptor with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Descriptor with Eq::{not_equal, equal}
@@ -22,7 +22,7 @@ pub extend ForkStatus with Eq::{not_equal, equal}
 pub extend Id with Debug::{to_repr}
 
 ///|
-pub extend Id with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Id with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Id with Eq::{not_equal, equal}
@@ -70,7 +70,7 @@ pub extend Subscription with Eq::{not_equal, equal}
 pub extend Value with Debug::{to_repr}
 
 ///|
-pub extend Value with Compare::{op_lt, op_le, op_ge, op_gt}
+pub extend Value with Compare::{lt, le, ge, gt}
 
 ///|
 pub extend Value with Eq::{not_equal, equal}

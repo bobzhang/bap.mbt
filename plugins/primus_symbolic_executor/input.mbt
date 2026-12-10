@@ -159,7 +159,7 @@ pub fn Input::set(
 pub extend Input with Eq::{not_equal, equal}
 
 ///|
-pub extend Input with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Input with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Input with Show::{to_string, output}

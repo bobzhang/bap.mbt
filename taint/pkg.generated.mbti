@@ -55,13 +55,13 @@ pub struct Kind {
 pub fn Kind::compare(Self, Self) -> Int32
 pub fn Kind::create(@primus.Machine, String) -> Self raise
 pub fn Kind::equal(Self, Self) -> Bool
+pub fn Kind::ge(Self, Self) -> Bool
+pub fn Kind::gt(Self, Self) -> Bool
+pub fn Kind::le(Self, Self) -> Bool
+pub fn Kind::lt(Self, Self) -> Bool
 pub fn Kind::name(Self, @primus.Machine) -> String
 pub fn Kind::not_equal(Self, Self) -> Bool
 pub fn Kind::of_value(@primus.Value) -> Self
-pub fn Kind::op_ge(Self, Self) -> Bool
-pub fn Kind::op_gt(Self, Self) -> Bool
-pub fn Kind::op_le(Self, Self) -> Bool
-pub fn Kind::op_lt(Self, Self) -> Bool
 pub fn Kind::output(Self, &Logger) -> Unit
 pub fn Kind::to_string(Self) -> String
 pub fn Kind::to_value(Self) -> @primus.Value
@@ -75,14 +75,14 @@ pub struct Object {
 pub fn Object::compare(Self, Self) -> Int32
 pub fn Object::create(@primus.Machine, Kind) -> Self raise
 pub fn Object::equal(Self, Self) -> Bool
+pub fn Object::ge(Self, Self) -> Bool
+pub fn Object::gt(Self, Self) -> Bool
 pub fn Object::inspect(Self) -> @primus.Sexp
 pub fn Object::kind(Self, @primus.Machine) -> Kind raise
+pub fn Object::le(Self, Self) -> Bool
+pub fn Object::lt(Self, Self) -> Bool
 pub fn Object::not_equal(Self, Self) -> Bool
 pub fn Object::of_value(@primus.Value) -> Self
-pub fn Object::op_ge(Self, Self) -> Bool
-pub fn Object::op_gt(Self, Self) -> Bool
-pub fn Object::op_le(Self, Self) -> Bool
-pub fn Object::op_lt(Self, Self) -> Bool
 pub fn Object::output(Self, &Logger) -> Unit
 pub fn Object::to_string(Self) -> String
 pub fn Object::to_value(Self) -> @primus.Value
@@ -113,11 +113,11 @@ pub(all) enum Rel {
 }
 pub fn Rel::compare(Self, Self) -> Int32
 pub fn Rel::equal(Self, Self) -> Bool
+pub fn Rel::ge(Self, Self) -> Bool
+pub fn Rel::gt(Self, Self) -> Bool
+pub fn Rel::le(Self, Self) -> Bool
+pub fn Rel::lt(Self, Self) -> Bool
 pub fn Rel::not_equal(Self, Self) -> Bool
-pub fn Rel::op_ge(Self, Self) -> Bool
-pub fn Rel::op_gt(Self, Self) -> Bool
-pub fn Rel::op_le(Self, Self) -> Bool
-pub fn Rel::op_lt(Self, Self) -> Bool
 pub fn Rel::output(Self, &Logger) -> Unit
 pub fn Rel::to_repr(Self) -> @debug.Repr
 pub fn Rel::to_string(Self) -> String

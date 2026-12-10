@@ -143,7 +143,7 @@ pub(all) struct Symbol {
 pub extend Symbol with Eq::{equal, not_equal}
 
 ///|
-pub extend Symbol with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend Symbol with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend Symbol with Debug::{to_repr}
@@ -286,7 +286,7 @@ pub(all) struct Relocation {
 pub extend Relocation with Eq::{equal, not_equal}
 
 ///|
-pub extend Relocation with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend Relocation with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend Relocation with Debug::{to_repr}

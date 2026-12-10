@@ -100,7 +100,7 @@ pub impl Show for Kind with fn output(self, logger) {
 pub extend Kind with Eq::{not_equal, equal}
 
 ///|
-pub extend Kind with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Kind with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Kind with Show::{to_string, output}
@@ -163,7 +163,7 @@ pub impl Show for Object with fn output(self, logger) {
 pub extend Object with Eq::{not_equal, equal}
 
 ///|
-pub extend Object with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Object with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Object with Show::{output}
@@ -244,7 +244,7 @@ pub(all) enum Rel {
 pub extend Rel with Eq::{not_equal, equal}
 
 ///|
-pub extend Rel with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Rel with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Rel with Debug::{to_repr}

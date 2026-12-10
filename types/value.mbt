@@ -311,7 +311,7 @@ pub fn Value::registered_typeids() -> Array[String] {
 ///|
 /// Values are ordered by their tags first and then by the tag's payload
 /// order (upstream `Value.compare`).
-pub extend Value with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend Value with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend Value with Eq::{equal, not_equal}

@@ -91,7 +91,7 @@ pub extend LoadError with Show::{to_string, output}
 pub extend Loc with Eq::{not_equal, equal}
 
 ///|
-pub extend Loc with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Loc with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Loc with Debug::{to_repr}
@@ -109,7 +109,7 @@ pub extend ParseProblem with Show::{to_string, output}
 pub extend Position with Eq::{not_equal, equal}
 
 ///|
-pub extend Position with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Position with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Position with Debug::{to_repr}
@@ -118,7 +118,7 @@ pub extend Position with Debug::{to_repr}
 pub extend Range with Eq::{not_equal, equal}
 
 ///|
-pub extend Range with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Range with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Range with Debug::{to_repr}
@@ -145,7 +145,7 @@ pub extend SexpError with Show::{to_string, output}
 pub extend Signature with Eq::{not_equal, equal}
 
 ///|
-pub extend Signature with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Signature with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Signature with Debug::{to_repr}
@@ -172,7 +172,7 @@ pub extend Tree with Show::{to_string, output}
 pub extend Typ with Eq::{not_equal, equal}
 
 ///|
-pub extend Typ with Compare::{op_lt, op_le, op_ge, compare, op_gt}
+pub extend Typ with Compare::{lt, le, ge, compare, gt}
 
 ///|
 pub extend Typ with Debug::{to_repr}

@@ -231,12 +231,12 @@ pub fn Descriptor::compare(Self, Self) -> Int32
 pub fn Descriptor::create(addr_size~ : Int32, data_size~ : Int32, String) -> Self
 pub fn Descriptor::data_size(Self) -> Int32
 pub fn Descriptor::equal(Self, Self) -> Bool
+pub fn Descriptor::ge(Self, Self) -> Bool
+pub fn Descriptor::gt(Self, Self) -> Bool
+pub fn Descriptor::le(Self, Self) -> Bool
+pub fn Descriptor::lt(Self, Self) -> Bool
 pub fn Descriptor::name(Self) -> String
 pub fn Descriptor::not_equal(Self, Self) -> Bool
-pub fn Descriptor::op_ge(Self, Self) -> Bool
-pub fn Descriptor::op_gt(Self, Self) -> Bool
-pub fn Descriptor::op_le(Self, Self) -> Bool
-pub fn Descriptor::op_lt(Self, Self) -> Bool
 pub fn Descriptor::to_repr(Self) -> @debug.Repr
 pub fn Descriptor::to_sexp(Self) -> Sexp
 pub fn Descriptor::unknown(addr_size~ : Int32, data_size~ : Int32) -> Self
@@ -304,14 +304,14 @@ pub fn Generator::word(Machine, Self, Int32) -> @types.Word
 pub(all) struct Id(Int32)
 pub fn Id::compare(Self, Self) -> Int32
 pub fn Id::equal(Self, Self) -> Bool
+pub fn Id::ge(Self, Self) -> Bool
 pub fn Id::global() -> Self
+pub fn Id::gt(Self, Self) -> Bool
 pub fn Id::hash(Self) -> Int32
 pub fn Id::hash_combine(Self, Hasher) -> Unit
+pub fn Id::le(Self, Self) -> Bool
+pub fn Id::lt(Self, Self) -> Bool
 pub fn Id::not_equal(Self, Self) -> Bool
-pub fn Id::op_ge(Self, Self) -> Bool
-pub fn Id::op_gt(Self, Self) -> Bool
-pub fn Id::op_le(Self, Self) -> Bool
-pub fn Id::op_lt(Self, Self) -> Bool
 pub fn Id::output(Self, &Logger) -> Unit
 pub fn Id::to_int(Self) -> Int32
 pub fn Id::to_repr(Self) -> @debug.Repr
@@ -676,6 +676,8 @@ pub fn Value::concat(Machine, Self, Self) -> Self raise PrimusError
 pub fn Value::div(Machine, Self, Self) -> Self raise PrimusError
 pub fn Value::equal(Self, Self) -> Bool
 pub fn Value::extract(Machine, hi? : Int32, lo? : Int32, Self) -> Self raise PrimusError
+pub fn Value::ge(Self, Self) -> Bool
+pub fn Value::gt(Self, Self) -> Bool
 pub fn Value::hash(Self) -> Int32
 pub fn Value::hash_combine(Self, Hasher) -> Unit
 pub fn Value::id(Self) -> Int64
@@ -685,11 +687,13 @@ pub fn Value::is_non_positive(Self) -> Bool
 pub fn Value::is_one(Self) -> Bool
 pub fn Value::is_positive(Self) -> Bool
 pub fn Value::is_zero(Self) -> Bool
+pub fn Value::le(Self, Self) -> Bool
 pub fn Value::lnot(Machine, Self) -> Self
 pub fn Value::logand(Machine, Self, Self) -> Self raise PrimusError
 pub fn Value::logor(Machine, Self, Self) -> Self raise PrimusError
 pub fn Value::logxor(Machine, Self, Self) -> Self raise PrimusError
 pub fn Value::lshift(Machine, Self, Self) -> Self
+pub fn Value::lt(Self, Self) -> Bool
 pub fn Value::modulo(Machine, Self, Self) -> Self raise PrimusError
 pub fn Value::mul(Machine, Self, Self) -> Self raise PrimusError
 pub fn Value::neg(Machine, Self) -> Self
@@ -703,10 +707,6 @@ pub fn Value::of_string(Machine, String) -> Self raise PrimusError
 pub fn Value::of_word(Machine, @types.Word) -> Self
 pub fn Value::one(Machine, Int32) -> Self raise PrimusError
 pub fn Value::ones(Machine, Int32) -> Self raise PrimusError
-pub fn Value::op_ge(Self, Self) -> Bool
-pub fn Value::op_gt(Self, Self) -> Bool
-pub fn Value::op_le(Self, Self) -> Bool
-pub fn Value::op_lt(Self, Self) -> Bool
 pub fn Value::output(Self, &Logger) -> Unit
 pub fn Value::pred(Machine, Self) -> Self
 pub fn Value::rshift(Machine, Self, Self) -> Self

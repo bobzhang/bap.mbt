@@ -63,11 +63,11 @@ pub(all) enum Input {
 }
 pub fn Input::compare(Self, Self) -> Int32
 pub fn Input::equal(Self, Self) -> Bool
+pub fn Input::ge(Self, Self) -> Bool
+pub fn Input::gt(Self, Self) -> Bool
+pub fn Input::le(Self, Self) -> Bool
+pub fn Input::lt(Self, Self) -> Bool
 pub fn Input::not_equal(Self, Self) -> Bool
-pub fn Input::op_ge(Self, Self) -> Bool
-pub fn Input::op_gt(Self, Self) -> Bool
-pub fn Input::op_le(Self, Self) -> Bool
-pub fn Input::op_lt(Self, Self) -> Bool
 pub fn Input::output(Self, &Logger) -> Unit
 pub fn Input::set(Self, @primus.Machine, @primus.Value) -> Unit raise
 pub fn Input::size(Self) -> Int32

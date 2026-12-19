@@ -79,27 +79,27 @@
 /// be forkable at every step uses the frame API instead (`Machine::call`,
 /// `Machine::schedule`, `Linker::schedule_exec`,
 /// `Interpreter::schedule_sub`).
-pub struct Machine {
-  priv mut proj : @project.Project
-  priv args : Array[String]
-  priv envp : Array[String]
-  priv mut current : Proc
-  priv procs : Map[Int32, Proc]
-  priv parents : Map[Int32, Int32]
-  priv mut global : Bag
-  priv mut last_id : Int32
-  priv observers : Map[Int32, Array[(Int32, () -> Unit raise)]]
-  priv watchers : Map[Int32, Array[(Int32, (Sexp) -> Unit raise)]]
-  priv mut last_sub : Int32
-  priv mut restricted : Bool
-  priv deathrow : Array[Int32]
-  priv pending : Array[Pending]
-  priv mut applying : Bool
-  priv mut depth : Int32
-  priv mut nested : Int32
-  priv deferred : Array[Frame]
-  priv mut last_value : Int64
-  priv mut last_barrier : Int32
+struct Machine {
+  mut proj : @project.Project
+  args : Array[String]
+  envp : Array[String]
+  mut current : Proc
+  procs : Map[Int32, Proc]
+  parents : Map[Int32, Int32]
+  mut global : Bag
+  mut last_id : Int32
+  observers : Map[Int32, Array[(Int32, () -> Unit raise)]]
+  watchers : Map[Int32, Array[(Int32, (Sexp) -> Unit raise)]]
+  mut last_sub : Int32
+  mut restricted : Bool
+  deathrow : Array[Int32]
+  pending : Array[Pending]
+  mut applying : Bool
+  mut depth : Int32
+  mut nested : Int32
+  deferred : Array[Frame]
+  mut last_value : Int64
+  mut last_barrier : Int32
 }
 
 ///|

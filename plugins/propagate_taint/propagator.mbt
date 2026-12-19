@@ -19,10 +19,10 @@
 
 ///|
 /// The results of a propagation (upstream `Propagator.Result.t`).
-pub struct PropagationResult {
-  priv visited : @immut_hashmap.HashMap[@types.Tid, Int32]
-  priv regs : TermTaints
-  priv ptrs : TermTaints
+struct PropagationResult {
+  visited : @immut_hashmap.HashMap[@types.Tid, Int32]
+  regs : TermTaints
+  ptrs : TermTaints
 }
 
 ///|

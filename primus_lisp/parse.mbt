@@ -1083,8 +1083,8 @@ pub fn parse_source(
 /// Finds the implementation of a feature: returns the file name and its
 /// contents. A feature `f` is usually implemented in a file named
 /// `f.lisp`.
-pub struct Loader {
-  priv find : (String) -> (String, String)?
+struct Loader {
+  find : (String) -> (String, String)?
 }
 
 ///|

@@ -22,9 +22,9 @@ priv struct IrBlk {
 /// Invariants: the graph is empty iff it has no entry; a non-empty graph
 /// has a block labeled with the entry; explicitly labeled blocks keep
 /// their labels.
-pub struct Cfg {
-  priv entry : @types.Tid?
-  priv blks : @list.List[IrBlk]
+struct Cfg {
+  entry : @types.Tid?
+  blks : @list.List[IrBlk]
 }
 
 ///|

@@ -5,13 +5,13 @@
 /// to select phi-node options). A local (per-fork) state; all interpreter
 /// operations are static functions taking the machine
 /// (upstream `Interpreter.Make(Machine)`).
-pub struct Interpreter {
-  priv time : Int32
-  priv addr : @types.Word
-  priv curr : Pos
-  priv prompts : @list.List[@types.Tid]
-  priv last_blk : @types.Tid?
-  priv prev_blk : @types.Tid?
+struct Interpreter {
+  time : Int32
+  addr : @types.Word
+  curr : Pos
+  prompts : @list.List[@types.Tid]
+  last_blk : @types.Tid?
+  prev_blk : @types.Tid?
 }
 
 ///|

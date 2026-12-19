@@ -2,8 +2,8 @@
 /// A persistent (immutable) ordered map, convenient for plugin states:
 /// updates return a new map and never affect other forks that share the
 /// old one (see the clone policy of `State`).
-pub struct PersistentMap[K, V] {
-  priv map : @sorted_map.SortedMap[K, V]
+struct PersistentMap[K, V] {
+  map : @sorted_map.SortedMap[K, V]
 }
 
 ///|

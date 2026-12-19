@@ -7,8 +7,8 @@
 /// applicable in a program context `P` if its context `D` satisfies
 /// `D <= P`.
 #derive(Eq)
-pub struct Context {
-  priv classes : @sorted_map.SortedMap[String, @sorted_set.SortedSet[String]]
+struct Context {
+  classes : @sorted_map.SortedMap[String, @sorted_set.SortedSet[String]]
 }
 
 ///|

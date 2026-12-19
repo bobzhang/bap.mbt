@@ -79,8 +79,8 @@ pub fn version() -> String? {
 
 ///|
 /// A Z3 context. Terms of different contexts must not be mixed.
-pub struct Context {
-  priv raw : RawCtx
+struct Context {
+  raw : RawCtx
 }
 
 ///|

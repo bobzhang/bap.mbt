@@ -197,16 +197,16 @@ priv struct ArgState {
 ///
 /// It is a state monad over an option: `reject()` aborts the computation
 /// up to the nearest choice point (`either`, `choice`).
-pub struct Arg[A] {
-  priv run : (ArgState) -> (A, ArgState)?
+struct Arg[A] {
+  run : (ArgState) -> (A, ArgState)?
 }
 
 ///|
 /// An arena: an ordered, expendable collection of locations (usually
 /// registers) used to pass arguments (upstream `C.Abi.Arg.arena`).
 #derive(Eq, Debug)
-pub struct Arena {
-  priv id : Int32
+struct Arena {
+  id : Int32
 }
 
 ///|

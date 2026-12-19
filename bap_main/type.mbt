@@ -7,12 +7,12 @@
 /// A type defines the textual syntax of its values (`parse`/`print`), a
 /// digest used to compare values for caching purposes, the default value,
 /// and the variable name used to refer to its values in documentation.
-pub struct Type[A] {
-  priv name : String
-  priv default : A
-  priv digest : (A) -> String
-  priv parse : (String) -> A raise
-  priv print : (A) -> String
+struct Type[A] {
+  name : String
+  default : A
+  digest : (A) -> String
+  parse : (String) -> A raise
+  print : (A) -> String
 }
 
 ///|

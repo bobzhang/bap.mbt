@@ -6,8 +6,8 @@
 
 ///|
 /// A configuration parameter (`'a Configuration.param`).
-pub struct Parameter[A] {
-  priv value : @future.Future[(Ctxt, A)]
+struct Parameter[A] {
+  value : @future.Future[(Ctxt, A)]
 }
 
 ///|

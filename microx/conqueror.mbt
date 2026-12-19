@@ -10,19 +10,19 @@ using @types {type Blk, type Program, type Sub, type Term, type Tid}
 /// `Microx_conqueror.context`, which extends `Biri.context`).
 ///
 /// The context is persistent: checkpoints are snapshots of contexts.
-pub struct Context {
-  priv exp : ExpContext
-  priv program : Term[Program]
-  priv main_sub : Term[Sub]?
-  priv trace : @list.List[Tid]
-  priv next : Tid?
-  priv blk : Term[Blk]?
-  priv callstack : @list.List[Term[Sub]]
-  priv steps_left : Int32
-  priv max_loop : Int32
-  priv vis : @hashmap.HashMap[Tid, Int32]
-  priv cps : @hashmap.HashMap[Tid, @hashmap.HashMap[Tid, Context]]
-  priv rets : @list.List[Tid]
+struct Context {
+  exp : ExpContext
+  program : Term[Program]
+  main_sub : Term[Sub]?
+  trace : @list.List[Tid]
+  next : Tid?
+  blk : Term[Blk]?
+  callstack : @list.List[Term[Sub]]
+  steps_left : Int32
+  max_loop : Int32
+  vis : @hashmap.HashMap[Tid, Int32]
+  cps : @hashmap.HashMap[Tid, @hashmap.HashMap[Tid, Context]]
+  rets : @list.List[Tid]
 }
 
 ///|
@@ -304,9 +304,9 @@ pub fn Context::will_return(self : Context, tid : Tid) -> Bool {
 /// backtracking to unvisited checkpoints when a path returns. Expressions
 /// are evaluated with `expi`; pass a `concretizer` to avoid stalling on
 /// unknown values.
-pub struct Conqueror {
-  priv deterministic : Bool
-  priv expi : Expi
+struct Conqueror {
+  deterministic : Bool
+  expi : Expi
 }
 
 ///|

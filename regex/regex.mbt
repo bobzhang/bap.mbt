@@ -46,10 +46,10 @@ priv enum Node {
 
 ///|
 /// A compiled regular expression.
-pub struct Regex {
-  priv source : String
-  priv alternatives : Array[Array[Node]]
-  priv caseless : Bool
+struct Regex {
+  source : String
+  alternatives : Array[Array[Node]]
+  caseless : Bool
 }
 
 ///|

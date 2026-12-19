@@ -3,9 +3,9 @@
 /// than `data`. The element name becomes the action name (in the `bap`
 /// package unless the element is in a namespace) and its attributes the
 /// action arguments (keywords unless in a namespace).
-pub struct Action {
-  priv name_ : @knowledge.Name
-  priv args_ : Array[(@knowledge.Name, String)]
+struct Action {
+  name_ : @knowledge.Name
+  args_ : Array[(@knowledge.Name, String)]
 }
 
 ///|
@@ -176,8 +176,8 @@ pub extend Action with Debug::{to_repr}
 
 ///|
 /// A set of actions, ordered by `Action::compare`.
-pub struct ActionSet {
-  priv items : Array[Action]
+struct ActionSet {
+  items : Array[Action]
 }
 
 ///|

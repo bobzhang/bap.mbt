@@ -48,8 +48,8 @@ impl Compare for TidKey with fn compare(self, other) {
 /// A persistent map from variables (names) to sets of taints (upstream
 /// `Taint.map`).
 #derive(Eq)
-pub struct TaintMap {
-  priv map : @sorted_map.SortedMap[String, @sorted_set.SortedSet[TidKey]]
+struct TaintMap {
+  map : @sorted_map.SortedMap[String, @sorted_set.SortedSet[TidKey]]
 }
 
 ///|

@@ -22,10 +22,10 @@ pub extend Outcome with Debug::{to_repr}
 /// The context in which the actions are interpreted: the knowledge
 /// accumulated by the actions (upstream `patterns-roots` and
 /// `patterns-names` contexts).
-pub struct ActionContext {
-  priv roots : Map[UInt64, Unit]
-  priv names : Map[UInt64, String]
-  priv named : Map[String, UInt64]
+struct ActionContext {
+  roots : Map[UInt64, Unit]
+  names : Map[UInt64, String]
+  named : Map[String, UInt64]
 }
 
 ///|

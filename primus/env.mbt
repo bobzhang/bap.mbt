@@ -2,9 +2,9 @@
 /// The environment: values of variables and generators for uninitialized
 /// variables (upstream `Primus.Env`). The environment is a local (per-fork)
 /// state; all operations are static functions taking the machine.
-pub struct Env {
-  priv values : @sorted_map.SortedMap[VarKey, Value]
-  priv random : @sorted_map.SortedMap[VarKey, Generator]
+struct Env {
+  values : @sorted_map.SortedMap[VarKey, Value]
+  random : @sorted_map.SortedMap[VarKey, Generator]
 }
 
 ///|

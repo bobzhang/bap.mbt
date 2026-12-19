@@ -23,9 +23,9 @@ using @types {
 ///
 /// The context is persistent; every operation returns an updated copy.
 #derive(Eq, Debug)
-pub struct ExpContext {
-  priv vars : BilContext
-  priv id : BilResultId
+struct ExpContext {
+  vars : BilContext
+  id : BilResultId
 }
 
 ///|
@@ -120,10 +120,10 @@ pub fn ExpContext::create_value(
 /// - `unknown` is called for `Unknown(name, typ)` expressions.
 ///
 /// Each hook returns the value that a fresh result is created from.
-pub struct Expi {
-  priv lookup_hook : ((Var) -> @types.BilResultValue)?
-  priv load_hook : ((Word) -> @types.BilResultValue)?
-  priv unknown_hook : ((String, ValueType) -> @types.BilResultValue)?
+struct Expi {
+  lookup_hook : ((Var) -> @types.BilResultValue)?
+  load_hook : ((Word) -> @types.BilResultValue)?
+  unknown_hook : ((String, ValueType) -> @types.BilResultValue)?
 }
 
 ///|

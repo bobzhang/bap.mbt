@@ -45,10 +45,10 @@ pub extend FileStat with Debug::{to_repr}
 ///|
 /// An advisory lock (`flock`) held on a file, see `lock_file`.
 #warnings("-struct_never_constructed")
-pub struct FileLock {
-  priv fd : Int32
-  priv path : String
-  priv mut held : Bool
+struct FileLock {
+  fd : Int32
+  path : String
+  mut held : Bool
 }
 
 ///|

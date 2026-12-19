@@ -15,10 +15,10 @@
 /// the name of the external symbol), and the stubs (the regions of the
 /// sections of the linkage stubs, e.g., `.plt`, where the references to
 /// external symbols are references to their implementations).
-pub struct ProjectRelocations {
-  priv rels : Map[UInt64, UInt64]
-  priv exts : Map[UInt64, String]
-  priv stubs : Array[(UInt64, UInt64)]
+struct ProjectRelocations {
+  rels : Map[UInt64, UInt64]
+  exts : Map[UInt64, String]
+  stubs : Array[(UInt64, UInt64)]
 }
 
 ///|

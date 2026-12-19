@@ -23,14 +23,14 @@
 /// to data captured by host closures pushed as frames (tasks, handlers,
 /// continuations: frames are shared between the parent and the child) and
 /// to custom generator iterator states (`next` must return a new state).
-pub struct State[T] {
-  priv id : Int32
-  priv uuid : String
-  priv name : String
-  priv init : (@project.Project) -> T
-  priv inspect : (T) -> Sexp
-  priv clone : ((T) -> T)?
-  priv cell : Ref[T?]
+struct State[T] {
+  id : Int32
+  uuid : String
+  name : String
+  init : (@project.Project) -> T
+  inspect : (T) -> Sexp
+  clone : ((T) -> T)?
+  cell : Ref[T?]
 }
 
 ///|

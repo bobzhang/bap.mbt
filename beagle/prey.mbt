@@ -7,9 +7,9 @@
 /// A *prey* is the result of the beagle hunting: during the execution of a
 /// sequence of terms the characters of the prey were observed, in that
 /// specific order.
-pub struct Prey {
-  priv terms_ : Array[@types.Tid]
-  priv chars_ : Bytes
+struct Prey {
+  terms_ : Array[@types.Tid]
+  chars_ : Bytes
 }
 
 ///|
@@ -144,8 +144,8 @@ pub fn[T] term_words(term : @types.Term[T], tag : String) -> Words? {
 ///|
 /// Statically discovered strings indexed by their addresses (upstream
 /// `Statics.t = string Addr.Map.t`).
-pub struct Statics {
-  priv items : Array[(@types.Word, String)]
+struct Statics {
+  items : Array[(@types.Word, String)]
 }
 
 ///|

@@ -19,9 +19,9 @@ impl Compare for Addr with fn compare(self, other) {
 
 ///|
 /// The taint state of the BIL propagator (upstream `Taint.context`).
-pub struct TaintContext {
-  priv tvs : @sorted_map.SortedMap[UInt64, TaintSet]
-  priv tas : @sorted_map.SortedMap[Addr, TaintSet]
+struct TaintContext {
+  tvs : @sorted_map.SortedMap[UInt64, TaintSet]
+  tas : @sorted_map.SortedMap[Addr, TaintSet]
 }
 
 ///|

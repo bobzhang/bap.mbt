@@ -20,18 +20,18 @@ priv enum ParamKind {
 
 ///|
 /// A command-line parameter of a command (`'a Command.param`).
-pub struct CommandParam[A] {
-  priv kind : ParamKind
-  priv make : (Int32) -> Term[A]
+struct CommandParam[A] {
+  kind : ParamKind
+  make : (Int32) -> Term[A]
 }
 
 ///|
 /// A command-line grammar (`('f, 'r) Command.t`): `F` is the type of the
 /// command function and `R` its result after all arguments are applied.
-pub struct Grammar[F, R] {
-  priv len : Int32?
-  priv invalid : String?
-  priv run : (F) -> Term[R]
+struct Grammar[F, R] {
+  len : Int32?
+  invalid : String?
+  run : (F) -> Term[R]
 }
 
 ///|

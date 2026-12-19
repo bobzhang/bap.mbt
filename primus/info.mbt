@@ -1,10 +1,10 @@
 ///|
 /// Documentation record for observations, systems and components
 /// (upstream `Primus.Info.t`).
-pub struct Info {
-  priv name : @knowledge.Name
-  priv desc : String
-  priv long : () -> String
+struct Info {
+  name : @knowledge.Name
+  desc : String
+  long : () -> String
 }
 
 ///|

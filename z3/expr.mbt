@@ -4,9 +4,9 @@
 /// Terms are hash-consed by Z3: two terms of the same context are equal
 /// iff they are structurally equal, and they are ordered by their Z3
 /// identifiers.
-pub struct Expr {
-  priv ctx : Context
-  priv raw : RawAst
+struct Expr {
+  ctx : Context
+  raw : RawAst
 }
 
 ///|

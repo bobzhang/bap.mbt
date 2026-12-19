@@ -3,12 +3,12 @@
 ///
 /// Providers are global: they are registered when an observation is
 /// declared with `Observation::provide` and are shared by all machines.
-pub struct Provider {
-  priv info : Info
-  priv key : Int32
-  priv mut observers : Int32
-  priv mut triggers : Int32
-  priv listeners : Array[(Sexp) -> Unit]
+struct Provider {
+  info : Info
+  key : Int32
+  mut observers : Int32
+  mut triggers : Int32
+  listeners : Array[(Sexp) -> Unit]
 }
 
 ///|
@@ -17,28 +17,28 @@ pub struct Provider {
 /// Observations are typed keys. Subscribers are stored per machine (see
 /// `Machine::observe`); an observation value is delivered through a private
 /// slot so that heterogeneous observers can share one table.
-pub struct Observation[T] {
-  priv key : Int32
-  priv name : String
-  priv inspect : (T) -> Sexp
-  priv slot : Ref[T?]
-  priv provider : Provider
+struct Observation[T] {
+  key : Int32
+  name : String
+  inspect : (T) -> Sexp
+  slot : Ref[T?]
+  provider : Provider
 }
 
 ///|
 /// The capability to post an observation (upstream `'a statement`).
 /// Only the component that declared the observation holds its statement.
-pub struct Statement[T] {
-  priv obs : Observation[T]
+struct Statement[T] {
+  obs : Observation[T]
 }
 
 ///|
 /// A handle of a subscription that can be cancelled with `Machine::cancel`.
 #derive(Eq, Debug)
-pub struct Subscription {
-  priv key : Int32
-  priv id : Int32
-  priv watcher : Bool
+struct Subscription {
+  key : Int32
+  id : Int32
+  watcher : Bool
 }
 
 ///|

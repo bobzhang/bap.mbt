@@ -170,13 +170,13 @@ pub impl Show for SexpError with fn output(self, logger) {
 ///
 /// Unlike upstream the store is mutable and shared by all programs that
 /// were derived from it; identifiers only grow, so sharing is safe.
-pub struct Source {
-  priv mut lastid : Int32
-  priv ranges : Map[Int32, Range]
-  priv origin : Map[Int32, String]
-  priv files : Map[String, Array[Tree]]
-  priv inputs : Map[String, String]
-  priv rclass : Map[Int32, Int32]
+struct Source {
+  mut lastid : Int32
+  ranges : Map[Int32, Range]
+  origin : Map[Int32, String]
+  files : Map[String, Array[Tree]]
+  inputs : Map[String, String]
+  rclass : Map[Int32, Int32]
 }
 
 ///|

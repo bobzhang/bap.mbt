@@ -56,13 +56,13 @@ priv struct Refs {
 /// be referred to by a tid, a symbol and an address. The table is a local
 /// (per-fork) state; all operations are static functions taking the
 /// machine.
-pub struct Linker {
-  priv codes : @sorted_map.SortedMap[Int32, Code]
-  priv aliases : @sorted_map.SortedMap[Int32, Refs]
-  priv terms : @immut_hashmap.HashMap[@types.Tid, Int32]
-  priv names : @immut_hashmap.HashMap[String, Int32]
-  priv addrs : @sorted_map.SortedMap[AddrKey, Int32]
-  priv last : Int32
+struct Linker {
+  codes : @sorted_map.SortedMap[Int32, Code]
+  aliases : @sorted_map.SortedMap[Int32, Refs]
+  terms : @immut_hashmap.HashMap[@types.Tid, Int32]
+  names : @immut_hashmap.HashMap[String, Int32]
+  addrs : @sorted_map.SortedMap[AddrKey, Int32]
+  last : Int32
 }
 
 ///|

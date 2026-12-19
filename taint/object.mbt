@@ -52,8 +52,8 @@ fn word_compare(x : @primus.Value, y : @primus.Value) -> Int32 {
 /// properties; it lets several analyses run in parallel without
 /// interfering with each other's taints. A kind is represented by the
 /// Primus symbol value of its name.
-pub struct Kind {
-  priv value : @primus.Value
+struct Kind {
+  value : @primus.Value
 }
 
 ///|
@@ -112,8 +112,8 @@ pub extend Kind with Show::{to_string, output}
 /// Primus value that is never equal to any object created before by the
 /// same machine (objects are registered in a global table together with
 /// their kinds).
-pub struct Object {
-  priv value : @primus.Value
+struct Object {
+  value : @primus.Value
 }
 
 ///|

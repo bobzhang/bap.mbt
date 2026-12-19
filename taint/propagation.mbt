@@ -7,8 +7,8 @@
 ///|
 /// A taint propagation policy (upstream `Taint.Propagation.Policy.t`),
 /// represented by the Primus symbol value of its name.
-pub struct Policy {
-  priv value : @primus.Value
+struct Policy {
+  value : @primus.Value
 }
 
 ///|

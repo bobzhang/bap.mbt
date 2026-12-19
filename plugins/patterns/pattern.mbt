@@ -10,12 +10,12 @@
 /// The pattern is split into bytes starting from its end: when the number
 /// of bits is not a multiple of eight, the leading extra bits are ignored
 /// by the matcher (but are still counted by `weight`), as upstream does.
-pub struct Pattern {
-  priv repr : String
-  priv bits : Array[Int32]
-  priv mask : Array[Int32]
-  priv pops : Int32
-  priv size : Int32
+struct Pattern {
+  repr : String
+  bits : Array[Int32]
+  mask : Array[Int32]
+  pops : Int32
+  size : Int32
 }
 
 ///|

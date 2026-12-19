@@ -8,21 +8,21 @@ priv struct Scope {
 
 ///|
 /// A streaming XML input (`Xmlm.input`).
-pub struct Input {
-  priv chars : Array[Char]
-  priv mut pos : Int32
-  priv mut line : Int32
-  priv mut col : Int32
-  priv strip : Bool
-  priv entity : (String) -> String?
-  priv ns : (String) -> String?
-  priv mut peeked : Signal?
-  priv mut started : Bool
-  priv mut root_seen : Bool
-  priv mut finished : Bool
-  priv mut pending_end : Bool
-  priv scopes : Array[Scope]
-  priv mut signal_pos : Pos
+struct Input {
+  chars : Array[Char]
+  mut pos : Int32
+  mut line : Int32
+  mut col : Int32
+  strip : Bool
+  entity : (String) -> String?
+  ns : (String) -> String?
+  mut peeked : Signal?
+  mut started : Bool
+  mut root_seen : Bool
+  mut finished : Bool
+  mut pending_end : Bool
+  scopes : Array[Scope]
+  mut signal_pos : Pos
 }
 
 ///|

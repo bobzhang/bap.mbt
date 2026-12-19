@@ -15,9 +15,9 @@ priv struct CtxtValue {
 /// It maps every configuration parameter (`<plugin>-<name>`) of the enabled
 /// plugins to its textual value and digest, and records the features
 /// provided by each enabled plugin.
-pub struct Ctxt {
-  priv env : Map[String, CtxtValue]
-  priv plugins : Map[String, Array[String]]
+struct Ctxt {
+  env : Map[String, CtxtValue]
+  plugins : Map[String, Array[String]]
 }
 
 ///|
@@ -30,9 +30,9 @@ priv struct PluginInfo {
 ///|
 /// A piece of information about a plugin or a command
 /// (`Extension.Configuration.info`).
-pub struct Info {
-  priv name : String
-  priv doc : String
+struct Info {
+  name : String
+  doc : String
 }
 
 ///|

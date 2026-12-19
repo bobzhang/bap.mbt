@@ -47,11 +47,11 @@ pub fn System::validate(self : System) -> Unit raise SystemError {
 ///|
 /// A Primus system: a named set of components, possibly depending on other
 /// systems (upstream `Primus.System.t`).
-pub struct System {
-  priv name : @knowledge.Name
-  priv desc : String
-  priv depends_on : Array[@knowledge.Name]
-  priv components : Array[@knowledge.Name]
+struct System {
+  name : @knowledge.Name
+  desc : String
+  depends_on : Array[@knowledge.Name]
+  components : Array[@knowledge.Name]
 }
 
 ///|

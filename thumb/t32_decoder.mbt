@@ -35,9 +35,9 @@
 ///|
 /// The state of an IT block: the conditions of the instructions left in
 /// the block and the address of the next instruction.
-pub struct ItBlock {
-  priv conds : Array[Int32]
-  priv mut next : UInt64
+struct ItBlock {
+  conds : Array[Int32]
+  mut next : UInt64
 }
 
 ///|

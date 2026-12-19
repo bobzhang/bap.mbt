@@ -135,8 +135,8 @@ pub type SizedStatement = (Int32, Int32) -> Statement
 
 ///|
 /// The `describe` callback of `Language::install` for one prototype.
-pub struct Describer {
-  priv proto : Proto
+struct Describer {
+  proto : Proto
 }
 
 ///|

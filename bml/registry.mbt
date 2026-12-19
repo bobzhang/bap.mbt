@@ -32,8 +32,8 @@ pub extend ParseError with Debug::{to_repr}
 
 ///|
 /// A key value storage (upstream `Registry`).
-pub struct Registry[T] {
-  priv registered : Map[String, T]
+struct Registry[T] {
+  registered : Map[String, T]
 }
 
 ///|

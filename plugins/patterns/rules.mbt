@@ -76,9 +76,9 @@ pub struct Case {
 ///|
 /// The compiled rules (upstream `Rules.t`): all cases and all actions
 /// that they can trigger.
-pub struct Rules {
-  priv cases : Array[Case]
-  priv known : ActionSet
+struct Rules {
+  cases : Array[Case]
+  known : ActionSet
 }
 
 ///|

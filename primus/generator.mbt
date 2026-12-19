@@ -35,10 +35,10 @@ priv enum GenCtor {
 /// state of each machine, so forks advance their generators independently.
 /// When a generator is first used in a machine it is seeded with the
 /// machine identifier plus a per-machine salt (seedable generators only).
-pub struct Generator {
-  priv size : Int32
-  priv init : GenCtor
-  priv id : Int32
+struct Generator {
+  size : Int32
+  init : GenCtor
+  id : Int32
 }
 
 ///|

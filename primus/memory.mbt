@@ -82,9 +82,9 @@ priv struct Bank {
 /// The memory state of a machine: the current bank and all banks
 /// (upstream `Primus.Memory` state). All operations are static functions
 /// taking the machine.
-pub struct Memory {
-  priv curr : Descriptor
-  priv mems : @sorted_map.SortedMap[String, Bank]
+struct Memory {
+  curr : Descriptor
+  mems : @sorted_map.SortedMap[String, Bank]
 }
 
 ///|

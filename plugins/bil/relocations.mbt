@@ -3,9 +3,9 @@
 /// `Bil_lifter.Relocations`): the internal relocations (fixup address to
 /// the target address) and the external references (fixup address to the
 /// name of the external symbol).
-pub struct Relocations {
-  priv rels : Map[UInt64, UInt64]
-  priv exts : Map[UInt64, String]
+struct Relocations {
+  rels : Map[UInt64, UInt64]
+  exts : Map[UInt64, String]
 }
 
 ///|

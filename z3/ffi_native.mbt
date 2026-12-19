@@ -3,19 +3,19 @@
 
 ///|
 /// A Z3 context (an external object deleting the context when released).
-type RawCtx
+priv type RawCtx
 
 ///|
 /// A Z3 term holding a reference to its context.
-type RawAst
+priv type RawAst
 
 ///|
 /// A Z3 solver holding a reference to its context.
-type RawSolver
+priv type RawSolver
 
 ///|
 /// A Z3 model holding a reference to its context.
-type RawModel
+priv type RawModel
 
 ///|
 extern "c" fn raw_available() -> Bool = "bap_z3_available"

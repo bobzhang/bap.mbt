@@ -67,10 +67,10 @@ pub fn RecipeError::to_string(self : RecipeError) -> String {
 ///|
 /// A recipe parameter.
 #derive(Eq, Debug)
-pub struct Param {
-  priv name : String
-  priv defl : String
-  priv desc : String
+struct Param {
+  name : String
+  defl : String
+  desc : String
 }
 
 ///|
@@ -127,12 +127,12 @@ priv struct Workspace {
 
 ///|
 /// A loaded recipe.
-pub struct Recipe {
-  priv root : Workspace
-  priv args : Array[String]
-  priv descr : String
-  priv spec : Spec
-  priv loads : Array[Recipe]
+struct Recipe {
+  root : Workspace
+  args : Array[String]
+  descr : String
+  spec : Spec
+  loads : Array[Recipe]
 }
 
 ///|

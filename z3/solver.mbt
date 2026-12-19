@@ -9,9 +9,9 @@ pub(all) enum CheckResult {
 
 ///|
 /// An incremental Z3 solver with a stack of assertion scopes.
-pub struct Solver {
-  priv ctx : Context
-  priv raw : RawSolver
+struct Solver {
+  ctx : Context
+  raw : RawSolver
 }
 
 ///|
@@ -131,9 +131,9 @@ pub fn Solver::check_formulas(
 
 ///|
 /// A model: an assignment of values to the constants of a formula.
-pub struct Model {
-  priv ctx : Context
-  priv raw : RawModel
+struct Model {
+  ctx : Context
+  raw : RawModel
 }
 
 ///|

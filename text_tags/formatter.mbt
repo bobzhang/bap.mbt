@@ -105,28 +105,28 @@ pub fn OutFunctions::of_logger(logger : &Logger) -> OutFunctions {
 /// Material is queued until the size of the enclosing box is known, so it
 /// reaches the output only after a flush (`print_flush`, `print_newline`)
 /// or when the pending material overflows the line.
-pub struct Formatter {
-  priv scan_stack : Array[ScanElem]
-  priv format_stack : Array[FormatElem]
-  priv tag_stack : Array[String]
-  priv mark_stack : Array[String]
-  priv queue : @deque.Deque[QueueElem]
-  priv mut margin : Int32
-  priv mut min_space_left : Int32
-  priv mut max_indent : Int32
-  priv mut space_left : Int32
-  priv mut current_indent : Int32
-  priv mut is_new_line : Bool
-  priv mut left_total : Int32
-  priv mut right_total : Int32
-  priv mut curr_depth : Int32
-  priv mut max_boxes : Int32
-  priv mut ellipsis : String
-  priv mut out : OutFunctions
-  priv mut print_tags : Bool
-  priv mut mark_tags : Bool
-  priv mut tags : TagFunctions
-  priv buffer : StringBuilder?
+struct Formatter {
+  scan_stack : Array[ScanElem]
+  format_stack : Array[FormatElem]
+  tag_stack : Array[String]
+  mark_stack : Array[String]
+  queue : @deque.Deque[QueueElem]
+  mut margin : Int32
+  mut min_space_left : Int32
+  mut max_indent : Int32
+  mut space_left : Int32
+  mut current_indent : Int32
+  mut is_new_line : Bool
+  mut left_total : Int32
+  mut right_total : Int32
+  mut curr_depth : Int32
+  mut max_boxes : Int32
+  mut ellipsis : String
+  mut out : OutFunctions
+  mut print_tags : Bool
+  mut mark_tags : Bool
+  mut tags : TagFunctions
+  buffer : StringBuilder?
 }
 
 ///|

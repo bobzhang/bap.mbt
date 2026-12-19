@@ -17,8 +17,8 @@ let doc : String =
 /// The tracker is independent of the Primus machine: an interpreter reports
 /// its observations (`const`, `binop`, `unop`, `cast`, `extract`, `concat`)
 /// with the identifiers of the involved values.
-pub struct ConstantTracker {
-  priv consts : @hashset.HashSet[Int64]
+struct ConstantTracker {
+  consts : @hashset.HashSet[Int64]
 }
 
 ///|

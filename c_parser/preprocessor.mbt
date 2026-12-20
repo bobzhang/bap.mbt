@@ -797,7 +797,7 @@ fn CondParser::unary(self : CondParser) -> Int64 raise ParseError {
 /// optional `u`/`l` suffixes).
 pub fn parse_int_literal(text : String) -> Int64? {
   let mut end = text.length()
-  while end > 0 && text.code_unit_at(end - 1) is ('u' | 'U' | 'l' | 'L') {
+  while end > 0 && text[end - 1] is ('u' | 'U' | 'l' | 'L') {
     end -= 1
   }
   let s = text.unsafe_substring(start=0, end~)

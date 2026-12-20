@@ -73,11 +73,10 @@ fn is_ws(c : Char) -> Bool {
 fn strip(s : StringView) -> String {
   let mut start = 0
   let mut stop = s.length()
-  while start < stop && is_ws(s.code_unit_at(start).to_int().unsafe_to_char()) {
+  while start < stop && is_ws(s[start].to_int().unsafe_to_char()) {
     start += 1
   }
-  while stop > start &&
-        is_ws(s.code_unit_at(stop - 1).to_int().unsafe_to_char()) {
+  while stop > start && is_ws(s[stop - 1].to_int().unsafe_to_char()) {
     stop -= 1
   }
   s[start:stop].to_owned()
@@ -86,8 +85,7 @@ fn strip(s : StringView) -> String {
 ///|
 fn lstrip(s : StringView) -> String {
   let mut start = 0
-  while start < s.length() &&
-        is_ws(s.code_unit_at(start).to_int().unsafe_to_char()) {
+  while start < s.length() && is_ws(s[start].to_int().unsafe_to_char()) {
     start += 1
   }
   s[start:].to_owned()
@@ -96,7 +94,7 @@ fn lstrip(s : StringView) -> String {
 ///|
 fn rstrip(s : StringView) -> String {
   let mut stop = s.length()
-  while stop > 0 && is_ws(s.code_unit_at(stop - 1).to_int().unsafe_to_char()) {
+  while stop > 0 && is_ws(s[stop - 1].to_int().unsafe_to_char()) {
     stop -= 1
   }
   s[:stop].to_owned()

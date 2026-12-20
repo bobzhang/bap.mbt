@@ -75,19 +75,14 @@ fn splice_lines(text : String) -> String {
   let n = text.length()
   let mut i = 0
   while i < n {
-    let c = text.code_unit_at(i)
+    let c = text[i]
     if c == '\\' {
       // a backslash followed by optional spaces and a newline
       let mut j = i + 1
-      while j < n &&
-            (
-              text.code_unit_at(j) == ' ' ||
-              text.code_unit_at(j) == '\t' ||
-              text.code_unit_at(j) == '\r'
-            ) {
+      while j < n && (text[j] == ' ' || text[j] == '\t' || text[j] == '\r') {
         j += 1
       }
-      if j < n && text.code_unit_at(j) == '\n' {
+      if j < n && text[j] == '\n' {
         pending += 1
         i = j + 1
         continue
@@ -135,13 +130,13 @@ fn unescape(body : String) -> String {
   let n = body.length()
   let mut i = 0
   while i < n {
-    let c = body.code_unit_at(i)
+    let c = body[i]
     if c != '\\' || i + 1 >= n {
       out.write_char(c.to_int().unsafe_to_char())
       i += 1
       continue
     }
-    let e = body.code_unit_at(i + 1)
+    let e = body[i + 1]
     i += 2
     match e {
       'n' => out.write_char('\n')
@@ -153,7 +148,7 @@ fn unescape(body : String) -> String {
       'v' => out.write_char('\u{0b}')
       'x' => {
         let mut v = 0
-        while i < n && hex_digit(body.code_unit_at(i)) is Some(d) {
+        while i < n && hex_digit(body[i]) is Some(d) {
           v = v * 16 + d
           i += 1
         }
@@ -162,11 +157,8 @@ fn unescape(body : String) -> String {
       '0'..<='7' => {
         let mut v = e.to_int() - '0'.to_int()
         let mut k = 1
-        while k < 3 &&
-              i < n &&
-              body.code_unit_at(i) >= '0' &&
-              body.code_unit_at(i) <= '7' {
-          v = v * 8 + (body.code_unit_at(i).to_int() - '0'.to_int())
+        while k < 3 && i < n && body[i] >= '0' && body[i] <= '7' {
+          v = v * 8 + (body[i].to_int() - '0'.to_int())
           i += 1
           k += 1
         }
@@ -210,7 +202,7 @@ pub fn tokenize(text : String, file~ : String = "<string>") -> Array[Token] {
     space = false
   }
   while i < n {
-    let c = text.code_unit_at(i)
+    let c = text[i]
     if c == '\n' {
       line += 1
       bol = true
@@ -219,18 +211,15 @@ pub fn tokenize(text : String, file~ : String = "<string>") -> Array[Token] {
     } else if c == ' ' || c == '\t' || c == '\u{0c}' || c == '\u{0b}' {
       space = true
       i += 1
-    } else if c == '/' && i + 1 < n && text.code_unit_at(i + 1) == '/' {
-      while i < n && text.code_unit_at(i) != '\n' {
+    } else if c == '/' && i + 1 < n && text[i + 1] == '/' {
+      while i < n && text[i] != '\n' {
         i += 1
       }
       space = true
-    } else if c == '/' && i + 1 < n && text.code_unit_at(i + 1) == '*' {
+    } else if c == '/' && i + 1 < n && text[i + 1] == '*' {
       i += 2
-      while i < n &&
-            !(text.code_unit_at(i) == '*' &&
-            i + 1 < n &&
-            text.code_unit_at(i + 1) == '/') {
-        if text.code_unit_at(i) == '\n' {
+      while i < n && !(text[i] == '*' && i + 1 < n && text[i + 1] == '/') {
+        if text[i] == '\n' {
           line += 1
         }
         i += 1
@@ -240,30 +229,29 @@ pub fn tokenize(text : String, file~ : String = "<string>") -> Array[Token] {
     } else if is_ident_start(c) {
       // wide/unicode character and string prefixes
       let start = i
-      while i < n && is_ident_char(text.code_unit_at(i)) {
+      while i < n && is_ident_char(text[i]) {
         i += 1
       }
       let word = slice(start, i)
       if i < n &&
-        (text.code_unit_at(i) == '"' || text.code_unit_at(i) == '\'') &&
+        (text[i] == '"' || text[i] == '\'') &&
         word is ("L" | "u" | "U" | "u8") {
         continue
       }
       push(Ident, word, line)
-    } else if is_digit(c) ||
-      (c == '.' && i + 1 < n && is_digit(text.code_unit_at(i + 1))) {
+    } else if is_digit(c) || (c == '.' && i + 1 < n && is_digit(text[i + 1])) {
       let start = i
       let mut is_float = c == '.'
       let hex = c == '0' &&
         i + 1 < n &&
-        (text.code_unit_at(i + 1) == 'x' || text.code_unit_at(i + 1) == 'X')
+        (text[i + 1] == 'x' || text[i + 1] == 'X')
       i += 1
       while i < n {
-        let d = text.code_unit_at(i)
+        let d = text[i]
         if (d == '+' || d == '-') &&
           (
-            (text.code_unit_at(i - 1) is ('e' | 'E') && !hex) ||
-            (text.code_unit_at(i - 1) is ('p' | 'P') && hex)
+            (text[i - 1] is ('e' | 'E') && !hex) ||
+            (text[i - 1] is ('p' | 'P') && hex)
           ) {
           is_float = true
           i += 1
@@ -280,13 +268,13 @@ pub fn tokenize(text : String, file~ : String = "<string>") -> Array[Token] {
     } else if c == '"' || c == '\'' {
       let start = i
       i += 1
-      while i < n && text.code_unit_at(i) != c && text.code_unit_at(i) != '\n' {
-        if text.code_unit_at(i) == '\\' && i + 1 < n {
+      while i < n && text[i] != c && text[i] != '\n' {
+        if text[i] == '\\' && i + 1 < n {
           i += 1
         }
         i += 1
       }
-      if i < n && text.code_unit_at(i) == c {
+      if i < n && text[i] == c {
         let body = unescape(slice(start + 1, i))
         i += 1
         push(if c == '"' { StrLit } else { CharLit }, body, line)

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/beagle"
 
 import {
@@ -39,26 +39,20 @@ pub let words_tag : String
 // Errors
 
 // Types and methods
-pub struct Prey {
-  // private fields
-}
+type Prey
 pub fn Prey::create(ArrayView[@types.Tid], BytesView) -> Self
 pub fn Prey::data(Self) -> Bytes
 pub fn Prey::terms(Self) -> Array[@types.Tid]
 pub fn Prey::text(Self) -> String
 
-pub struct Statics {
-  // private fields
-}
+type Statics
 pub fn Statics::find(Self, @types.Word) -> String?
 pub fn Statics::of_array(ArrayView[(@types.Word, String)]) -> Self
 pub fn Statics::to_array(Self) -> Array[(@types.Word, String)]
 pub fn Statics::to_string(Self) -> String
 
 #derive(Eq, @debug.Debug)
-pub struct Words {
-  // private fields
-}
+type Words
 pub fn Words::add(Self, String) -> Self
 pub fn Words::empty() -> Self
 pub fn Words::equal(Self, Self) -> Bool

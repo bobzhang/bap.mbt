@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/thumb"
 
 import {
@@ -67,9 +67,7 @@ pub fn Cond::of_int(Int32) -> Self?
 pub fn Cond::to_int(Self) -> Int32
 pub fn Cond::to_repr(Self) -> @debug.Repr
 
-pub struct ItBlock {
-  // private fields
-}
+type ItBlock
 pub fn ItBlock::in_block(Self, UInt64) -> Bool
 pub fn ItBlock::new() -> Self
 

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/plugins/propagate_taint"
 
 import {
@@ -67,9 +67,7 @@ pub(all) enum Point {
   Name(String)
 }
 
-pub struct PropagationResult {
-  // private fields
-}
+type PropagationResult
 pub fn PropagationResult::empty() -> Self
 pub fn PropagationResult::is_tainted(Self, @types.Tid) -> Bool
 pub fn PropagationResult::is_visited(Self, @types.Tid) -> Bool
@@ -79,9 +77,7 @@ pub fn PropagationResult::tainted_terms(Self) -> Array[@types.Tid]
 pub fn PropagationResult::union(Self, Self) -> Self
 pub fn PropagationResult::visited(Self) -> Map[@types.Tid, Int32]
 
-pub struct TaintContext {
-  // private fields
-}
+type TaintContext
 pub fn TaintContext::all_taints(Self) -> @hashset.HashSet[@types.Tid]
 pub fn TaintContext::empty() -> Self
 pub fn TaintContext::ptr_taints(Self, @types.Word) -> @hashset.HashSet[@types.Tid]

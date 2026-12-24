@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/z3"
 
 import {
@@ -77,9 +77,7 @@ pub fn CheckResult::equal(Self, Self) -> Bool
 pub fn CheckResult::not_equal(Self, Self) -> Bool
 pub fn CheckResult::to_repr(Self) -> @debug.Repr
 
-pub struct Context {
-  // private fields
-}
+type Context
 pub fn Context::and_all(Self, Array[Expr]) -> Expr raise Z3Error
 pub fn Context::bool(Self, Bool) -> Expr raise Z3Error
 pub fn Context::bool_const(Self, String) -> Expr raise Z3Error
@@ -93,9 +91,7 @@ pub fn Context::or_all(Self, Array[Expr]) -> Expr raise Z3Error
 pub fn Context::update_param(Self, String, String) -> Unit raise Z3Error
 pub fn Context::word(Self, @types.Word) -> Expr raise Z3Error
 
-pub struct Expr {
-  // private fields
-}
+type Expr
 pub fn Expr::add(Self, Self) -> Self raise Z3Error
 pub fn Expr::and_(Self, Self) -> Self raise Z3Error
 pub fn Expr::ashr(Self, Self) -> Self raise Z3Error
@@ -155,16 +151,12 @@ pub impl Eq for Expr
 pub impl Hash for Expr
 pub impl Show for Expr
 
-pub struct Model {
-  // private fields
-}
+type Model
 pub fn Model::eval(Self, Expr, completion? : Bool) -> Expr? raise Z3Error
 pub fn Model::eval_word(Self, Expr, completion? : Bool) -> @types.Word? raise Z3Error
 pub fn Model::to_string(Self) -> String
 
-pub struct Solver {
-  // private fields
-}
+type Solver
 pub fn Solver::add(Self, Expr) -> Unit raise Z3Error
 pub fn Solver::check(Self) -> CheckResult
 pub fn Solver::check_formulas(Self, Array[Expr]) -> Model? raise Z3Error

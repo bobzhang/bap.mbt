@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/xml"
 
 import {
@@ -45,9 +45,7 @@ pub fn Document::equal(Self, Self) -> Bool
 pub fn Document::not_equal(Self, Self) -> Bool
 pub fn Document::to_repr(Self) -> @debug.Repr
 
-pub struct Input {
-  // private fields
-}
+type Input
 pub fn Input::eoi(Self) -> Bool
 pub fn Input::from_bytes(BytesView, strip? : Bool, entity? : (String) -> String?, ns? : (String) -> String?) -> Self raise XmlError
 pub fn Input::from_string(StringView, strip? : Bool, entity? : (String) -> String?, ns? : (String) -> String?) -> Self

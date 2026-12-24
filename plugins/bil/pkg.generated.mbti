@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/plugins/bil"
 
 import {
@@ -134,9 +134,7 @@ pub fn ReflectError::to_string(Self) -> String
 pub impl Show for ReflectError
 
 // Types and methods
-pub struct Cfg {
-  // private fields
-}
+type Cfg
 pub fn Cfg::empty() -> Self
 pub fn Cfg::entry(Self) -> @types.Tid?
 pub fn Cfg::is_empty(Self) -> Bool
@@ -186,9 +184,7 @@ pub fn ISpec::parse(String) -> Self raise Failure
 pub fn ISpec::to_repr(Self) -> @debug.Repr
 pub fn ISpec::to_string(Self) -> String
 
-pub struct Relocations {
-  // private fields
-}
+type Relocations
 pub fn Relocations::create(rels? : ArrayView[(UInt64, UInt64)], exts? : ArrayView[(UInt64, String)]) -> Self
 pub fn Relocations::empty() -> Self
 pub fn Relocations::fixup(Self, ArrayView[@types.Stmt], addr~ : UInt64, size~ : Int32, width~ : Int32, is_stub? : Bool) -> Array[@types.Stmt]

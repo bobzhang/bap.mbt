@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/microx"
 
 import {
@@ -17,17 +17,13 @@ pub fn generate(@random.Rand, Policy) -> Int64
 // Errors
 
 // Types and methods
-pub struct Conqueror {
-  // private fields
-}
+type Conqueror
 pub fn Conqueror::eval(Self, Context, @types.IrTerm) -> Context
 pub fn Conqueror::eval_sub(Self, Context, @types.Term[@types.Sub]) -> Context
 pub fn Conqueror::new(deterministic? : Bool, expi? : Expi) -> Self
 pub fn Conqueror::run(Self, Context) -> Context
 
-pub struct Context {
-  // private fields
-}
+type Context
 pub fn Context::add_checkpoint(Self, @types.Tid) -> Self
 pub fn Context::backtrack(Self) -> Self?
 pub fn Context::blk(Self) -> @types.Term[@types.Blk]?
@@ -56,9 +52,7 @@ pub fn Context::will_return(Self, @types.Tid) -> Bool
 pub fn Context::with_exp_context(Self, ExpContext) -> Self
 
 #derive(Eq, @debug.Debug)
-pub struct ExpContext {
-  // private fields
-}
+type ExpContext
 pub fn ExpContext::bindings(Self) -> Array[(@types.Var, @types.BilResult)]
 pub fn ExpContext::create_storage(Self, @types.BilResultStorage) -> (Self, @types.BilResult)
 pub fn ExpContext::create_undefined(Self) -> (Self, @types.BilResult)
@@ -72,9 +66,7 @@ pub fn ExpContext::not_equal(Self, Self) -> Bool
 pub fn ExpContext::to_repr(Self) -> @debug.Repr
 pub fn ExpContext::update(Self, @types.Var, @types.BilResult) -> Self
 
-pub struct Expi {
-  // private fields
-}
+type Expi
 pub fn Expi::empty(Self) -> @types.BilResultStorage
 pub fn Expi::eval_exp(Self, ExpContext, @types.Exp) -> (ExpContext, @types.BilResult)
 pub fn Expi::load(Self, ExpContext, @types.BilResultStorage, @types.Word) -> (ExpContext, @types.BilResult)

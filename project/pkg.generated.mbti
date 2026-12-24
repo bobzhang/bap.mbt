@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/project"
 
 import {
@@ -1022,9 +1022,7 @@ pub fn ProjectReconstructor::default(registry? : @mc.Registry) -> Self
 pub fn ProjectReconstructor::of_blocks(Array[(String, UInt64, UInt64)], registry? : @mc.Registry) -> Self
 pub fn ProjectReconstructor::run(Self, Project) -> Result[Project, String]
 
-pub struct ProjectRelocations {
-  // private fields
-}
+type ProjectRelocations
 pub fn ProjectRelocations::create(rels? : ArrayView[(UInt64, UInt64)], exts? : ArrayView[(UInt64, String)], stubs? : ArrayView[(UInt64, Int32)]) -> Self
 pub fn ProjectRelocations::empty() -> Self
 pub fn ProjectRelocations::equal(Self, Self) -> Bool

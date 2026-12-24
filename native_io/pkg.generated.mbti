@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/native_io"
 
 import {
@@ -64,9 +64,7 @@ pub fn FileKind::equal(Self, Self) -> Bool
 pub fn FileKind::not_equal(Self, Self) -> Bool
 pub fn FileKind::to_repr(Self) -> @debug.Repr
 
-pub struct FileLock {
-  // private fields
-}
+type FileLock
 pub fn FileLock::path(Self) -> String
 pub fn FileLock::unlock(Self) -> Result[Unit, String]
 

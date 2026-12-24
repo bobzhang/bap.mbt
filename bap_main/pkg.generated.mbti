@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/bap_main"
 
 import {
@@ -60,9 +60,7 @@ pub fn[F] Command::register(doc? : String, requires? : Array[String], String, Gr
 pub fn[A] Command::switch(doc? : (A) -> String, aliases? : (A) -> Array[String], Array[A], (A) -> String) -> CommandParam[A?]
 pub fn[A] Command::switches(doc? : (A) -> String, aliases? : (A) -> Array[String], Array[A], (A) -> String) -> CommandParam[Array[A]]
 
-pub struct CommandParam[A] {
-  // private fields
-}
+type CommandParam[A]
 
 pub(all) struct Configuration {
 }
@@ -81,9 +79,7 @@ pub fn Configuration::plugindir() -> String
 pub fn Configuration::sysdatadir() -> String
 pub fn Configuration::version() -> String
 
-pub struct Ctxt {
-  // private fields
-}
+type Ctxt
 pub fn Ctxt::commands(Self) -> Array[Info]
 pub fn Ctxt::digest(Self) -> String
 pub fn Ctxt::features(Self) -> Array[String]
@@ -117,14 +113,10 @@ pub(all) struct FileSystem {
 pub fn FileSystem::in_memory(files~ : Array[(String, String)], dirs? : Array[String]) -> Self
 pub fn FileSystem::native() -> Self
 
-pub struct Grammar[F, R] {
-  // private fields
-}
+type Grammar[F, R]
 pub fn[A, B, C] Grammar::add(Self[A, (B) -> C], CommandParam[B]) -> Self[A, C]
 
-pub struct Info {
-  // private fields
-}
+type Info
 pub fn Info::doc(Self) -> String
 pub fn Info::name(Self) -> String
 
@@ -140,9 +132,7 @@ pub fn ManBlock::equal(Self, Self) -> Bool
 pub fn ManBlock::not_equal(Self, Self) -> Bool
 pub fn ManBlock::to_repr(Self) -> @debug.Repr
 
-pub struct Parameter[A] {
-  // private fields
-}
+type Parameter[A]
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Recipe {
@@ -153,9 +143,7 @@ pub fn Recipe::equal(Self, Self) -> Bool
 pub fn Recipe::not_equal(Self, Self) -> Bool
 pub fn Recipe::to_repr(Self) -> @debug.Repr
 
-pub struct Type[A] {
-  // private fields
-}
+type Type[A]
 pub fn[A] Type::array(Self[A], sep? : Char) -> Self[FixedArray[A]]
 pub fn Type::bool() -> Self[Bool]
 pub fn Type::char() -> Self[Char]

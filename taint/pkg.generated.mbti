@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/taint"
 
 import {
@@ -49,9 +49,7 @@ pub struct Gc {
 pub fn Gc::collect(@primus.Machine) -> Unit raise
 pub fn Gc::conservative(@primus.Machine) -> Unit
 
-pub struct Kind {
-  // private fields
-}
+type Kind
 pub fn Kind::compare(Self, Self) -> Int32
 pub fn Kind::create(@primus.Machine, String) -> Self raise
 pub fn Kind::equal(Self, Self) -> Bool
@@ -69,9 +67,7 @@ pub impl Compare for Kind
 pub impl Eq for Kind
 pub impl Show for Kind
 
-pub struct Object {
-  // private fields
-}
+type Object
 pub fn Object::compare(Self, Self) -> Int32
 pub fn Object::create(@primus.Machine, Kind) -> Self raise
 pub fn Object::equal(Self, Self) -> Bool
@@ -90,9 +86,7 @@ pub impl Compare for Object
 pub impl Eq for Object
 pub impl Show for Object
 
-pub struct Policy {
-  // private fields
-}
+type Policy
 pub fn Policy::default(@primus.Machine) -> Self?
 pub fn Policy::equal(Self, Self) -> Bool
 pub fn Policy::name(Self, @primus.Machine) -> String
@@ -124,9 +118,7 @@ pub fn Rel::to_string(Self) -> String
 pub impl Show for Rel
 
 #derive(Eq)
-pub struct TaintMap {
-  // private fields
-}
+type TaintMap
 pub fn TaintMap::add(Self, String, ArrayView[@types.Tid]) -> Self
 pub fn TaintMap::bindings(Self) -> Array[(String, Array[@types.Tid])]
 pub fn TaintMap::empty() -> Self

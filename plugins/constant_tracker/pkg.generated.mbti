@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/plugins/constant_tracker"
 
 import {
@@ -58,9 +58,7 @@ pub fn Component::equal(Self, Self) -> Bool
 pub fn Component::not_equal(Self, Self) -> Bool
 pub fn Component::to_repr(Self) -> @debug.Repr
 
-pub struct ConstantTracker {
-  // private fields
-}
+type ConstantTracker
 pub fn ConstantTracker::all_consts(Self, ArrayView[Int64]) -> Bool
 pub fn ConstantTracker::all_static_constant(Self, ArrayView[Int64]) -> Bool
 pub fn ConstantTracker::check_call(Self, String, ArrayView[UInt64], (UInt64) -> Int64?) -> String?

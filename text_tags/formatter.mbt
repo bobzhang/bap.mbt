@@ -803,11 +803,6 @@ pub extend Formatter with Logger::{
 }
 
 ///|
-#deprecated
-#warnings("-deprecated")
-pub extend Formatter with Logger::{write_substring}
-
-///|
 pub impl Logger for Formatter with fn write_string(self, s) {
   self.print_string(s)
 }

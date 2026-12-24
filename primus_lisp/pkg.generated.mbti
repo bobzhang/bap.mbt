@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/primus_lisp"
 
 import {
@@ -305,9 +305,7 @@ pub(all) struct Const {
 }
 
 #derive(Eq)
-pub struct Context {
-  // private fields
-}
+type Context
 pub fn Context::classes(Self) -> Array[String]
 pub fn Context::create(Array[(String, Array[String])]) -> Self
 pub fn Context::empty() -> Self
@@ -453,9 +451,7 @@ pub fn Lifter::errors(Self) -> Array[TypeError]
 pub fn Lifter::lift(Self, @knowledge.Name, Array[Operand], pc? : @types.Word, out? : StringBuilder) -> Array[@types.Stmt]? raise SemanticsError
 pub fn Lifter::provider(Self, name? : String) -> @mc.Provider
 
-pub struct Loader {
-  // private fields
-}
+type Loader
 pub fn Loader::chain(Array[Self]) -> Self
 pub fn Loader::embedded(Array[String]) -> Self
 pub fn Loader::new((String) -> (String, String)?) -> Self
@@ -676,9 +672,7 @@ pub fn Signature::to_repr(Self) -> @debug.Repr
 pub fn Signature::to_string(Self) -> String
 pub impl Show for Signature
 
-pub struct Source {
-  // private fields
-}
+type Source
 pub fn Source::derive_id(Self, Int32) -> Int32
 pub fn Source::filename(Self, Int32) -> String
 pub fn Source::filenames(Self) -> Array[String]

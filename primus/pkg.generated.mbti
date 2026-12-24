@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/primus"
 
 import {
@@ -243,9 +243,7 @@ pub fn Descriptor::unknown(addr_size~ : Int32, data_size~ : Int32) -> Self
 pub impl Compare for Descriptor
 pub impl Eq for Descriptor
 
-pub struct Env {
-  // private fields
-}
+type Env
 pub fn Env::add(Machine, @types.Var, Generator) -> Unit
 pub fn Env::all(Machine) -> Array[@types.Var]
 pub fn Env::del(Machine, @types.Var) -> Unit
@@ -283,9 +281,7 @@ pub fn ForkStatus::to_repr(Self) -> @debug.Repr
 pub fn ForkStatus::to_string(Self) -> String
 pub impl Show for ForkStatus
 
-pub struct Generator {
-  // private fields
-}
+type Generator
 pub fn[T] Generator::create(width? : Int32, Infinite[T, Int32], T) -> Self
 pub fn Generator::next(Machine, Self) -> Int32
 pub fn[T, D] Generator::of_iterator(width? : Int32, seed? : (Int32) -> T, to_bitvec~ : (D) -> @bitvec.BitVec, Infinite[T, D], T) -> Self
@@ -325,18 +321,14 @@ pub(all) struct Infinite[T, D] {
   next : (T) -> T
 }
 
-pub struct Info {
-  // private fields
-}
+type Info
 pub fn Info::create(@knowledge.Name, desc? : String, long? : () -> String) -> Self
 pub fn Info::desc(Self) -> String
 pub fn Info::long(Self) -> String
 pub fn Info::name(Self) -> @knowledge.Name
 pub fn Info::to_string(Self) -> String
 
-pub struct Interpreter {
-  // private fields
-}
+type Interpreter
 pub fn Interpreter::assign(Machine, @types.Exp, Value) -> Unit raise
 pub fn Interpreter::binop(Machine, @types.BinOp, Value, Value) -> Value raise
 pub fn Interpreter::blk(Machine, @types.Term[@types.Blk]) -> Unit raise
@@ -418,9 +410,7 @@ pub struct Level1[T] {
   up : SubLevel
 }
 
-pub struct Linker {
-  // private fields
-}
+type Linker
 pub fn Linker::call(Machine, Name, args? : Array[Value]) -> Value? raise
 pub fn Linker::exec(Machine, Name) -> Unit raise
 pub fn Linker::is_linked(Machine, Name) -> Bool
@@ -432,9 +422,7 @@ pub fn Linker::resolve_tid(Machine, Name) -> @types.Tid?
 pub fn Linker::schedule_exec(Machine, Name) -> Unit
 pub fn Linker::unlink(Machine, Name) -> Unit
 
-pub struct Machine {
-  // private fields
-}
+type Machine
 pub fn Machine::add_component((Self) -> Unit raise) -> Unit
 pub fn Machine::ancestor(Self, Array[Id]) -> Id
 pub fn Machine::args(Self) -> Array[String]
@@ -495,9 +483,7 @@ pub fn Mcg::create(min? : Int32, max? : Int32, Int32) -> Self
 pub fn Mcg::for_width(Int32) -> Self
 pub fn Mcg::tabulate(Self, n~ : Int32, Int32) -> Array[@bitvec.BitVec]
 
-pub struct Memory {
-  // private fields
-}
+type Memory
 pub fn Memory::add_data(Machine, @memory.Memory) -> Unit
 pub fn Memory::add_region(Machine, read_only? : Bool, executable? : Bool, init? : (@types.Word) -> @types.Word raise, generator? : Generator, lower~ : @types.Word, upper~ : @types.Word) -> Unit raise
 pub fn Memory::add_text(Machine, @memory.Memory) -> Unit
@@ -530,9 +516,7 @@ pub fn Name::to_sexp(Self) -> Sexp
 pub fn Name::to_string(Self) -> String
 pub impl Show for Name
 
-pub struct Observation[T] {
-  // private fields
-}
+type Observation[T]
 pub fn[T] Observation::inspect(Self[T], T) -> Sexp
 pub fn Observation::list() -> Array[Info]
 pub fn Observation::list_providers() -> Array[Provider]
@@ -541,9 +525,7 @@ pub fn[T] Observation::of_statement(Statement[T]) -> Self[T]
 pub fn[T] Observation::provide(String, desc? : String, inspect? : (T) -> Sexp, pkg? : String) -> (Self[T], Statement[T])
 pub fn[T] Observation::provider(Self[T]) -> Provider
 
-pub struct PersistentMap[K, V] {
-  // private fields
-}
+type PersistentMap[K, V]
 pub fn[K : Compare, V] PersistentMap::add(Self[K, V], K, V) -> Self[K, V]
 pub fn[K : Compare, V] PersistentMap::contains(Self[K, V], K) -> Bool
 pub fn[K, V] PersistentMap::empty() -> Self[K, V]
@@ -577,9 +559,7 @@ pub fn Pos::to_string(Self) -> String
 pub fn Pos::top(@types.Term[@types.Program]) -> Self
 pub impl Show for Pos
 
-pub struct Provider {
-  // private fields
-}
+type Provider
 pub fn Provider::desc(Self) -> String
 pub fn Provider::find(String) -> Self?
 pub fn Provider::fullname(Self) -> @knowledge.Name
@@ -604,17 +584,13 @@ pub fn Sexp::to_repr(Self) -> @debug.Repr
 pub fn Sexp::to_string(Self) -> String
 pub impl Show for Sexp
 
-pub struct State[T] {
-  // private fields
-}
+type State[T]
 pub fn[T] State::declare_(uuid~ : String, name~ : String, inspect? : (T) -> Sexp, clone? : (T) -> T, (@project.Project) -> T) -> Self[T]
 pub fn[T] State::inspect(Self[T], T) -> Sexp
 pub fn[T] State::name(Self[T]) -> String
 pub fn[T] State::uuid(Self[T]) -> String
 
-pub struct Statement[T] {
-  // private fields
-}
+type Statement[T]
 pub fn[T] Statement::observation(Self[T]) -> Observation[T]
 pub fn[T] Statement::provide(String, desc? : String, inspect? : (T) -> Sexp, pkg? : String) -> Self[T]
 
@@ -624,16 +600,12 @@ pub struct SubLevel {
 }
 
 #derive(Eq, @debug.Debug)
-pub struct Subscription {
-  // private fields
-}
+type Subscription
 pub fn Subscription::equal(Self, Self) -> Bool
 pub fn Subscription::not_equal(Self, Self) -> Bool
 pub fn Subscription::to_repr(Self) -> @debug.Repr
 
-pub struct System {
-  // private fields
-}
+type System
 pub fn System::add_component(Self, pkg? : String, String) -> Self
 pub fn System::add_dependency(Self, pkg? : String, String) -> Self
 pub fn System::all_components(Self) -> Array[@knowledge.Name] raise SystemError

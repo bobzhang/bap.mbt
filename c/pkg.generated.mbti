@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/c"
 
 import {
@@ -118,9 +118,7 @@ pub struct ApiProcessor {
 }
 
 #derive(Eq, @debug.Debug)
-pub struct Arena {
-  // private fields
-}
+type Arena
 pub fn Arena::create(Array[@core_theory.Var]) -> Arg[Self]
 pub fn Arena::equal(Self, Self) -> Bool
 pub fn Arena::fargs(@core_theory.Target) -> Arg[Self]
@@ -132,9 +130,7 @@ pub fn Arena::of_exps(Array[@types.Exp]) -> Arg[Self]
 pub fn Arena::of_roles(Array[@core_theory.Role], @core_theory.Target) -> Arg[Self]
 pub fn Arena::to_repr(Self) -> @debug.Repr
 
-pub struct Arg[A] {
-  // private fields
-}
+type Arg[A]
 pub fn Arg::align_even(Arena) -> Self[Unit]
 pub fn Arg::alignment(CType) -> Self[Int32]
 pub fn[A] Arg::all(Array[Self[A]]) -> Self[Array[A]]
@@ -317,9 +313,7 @@ pub fn[D : Eq, S : Eq] Datum::equal(Self[D, S], Self[D, S]) -> Bool
 pub fn[D : Eq, S : Eq] Datum::not_equal(Self[D, S], Self[D, S]) -> Bool
 pub fn[D : @debug.Debug, S : @debug.Debug] Datum::to_repr(Self[D, S]) -> @debug.Repr
 
-pub struct Describer {
-  // private fields
-}
+type Describer
 pub fn Describer::describe(Self, finish? : Arg[Unit], return_~ : (Int32, Int32) -> (CType) -> Arg[Unit], (Int32, Int32) -> (CType) -> Arg[Unit]) -> Arg[Unit]
 pub fn Describer::new(Proto) -> Self
 

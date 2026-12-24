@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/text_tags"
 
 import {
@@ -30,9 +30,7 @@ pub fn UnknownMode::not_equal(Self, Self) -> Bool
 pub fn UnknownMode::to_repr(Self) -> @debug.Repr
 
 // Types and methods
-pub struct Formatter {
-  // private fields
-}
+type Formatter
 pub fn Formatter::close_box(Self) -> Unit
 pub fn Formatter::close_tag(Self) -> Unit
 pub fn Formatter::contents(Self) -> String
@@ -78,8 +76,6 @@ pub fn Formatter::write(Self, &Show) -> Unit
 pub fn Formatter::write_char(Self, Char) -> Unit
 pub fn Formatter::write_string(Self, String) -> Unit
 pub fn Formatter::write_string_interpolation(Self, &Show) -> Unit
-#deprecated
-pub fn Formatter::write_substring(Self, String, Int32, Int32) -> Unit
 pub fn Formatter::write_view(Self, StringView) -> Unit
 pub impl Logger for Formatter
 

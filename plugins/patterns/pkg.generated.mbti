@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/bap/plugins/patterns"
 
 import {
@@ -96,9 +96,7 @@ pub fn TargetSpecError::to_string(Self) -> String
 pub impl Show for TargetSpecError
 
 // Types and methods
-pub struct Action {
-  // private fields
-}
+type Action
 pub fn Action::args(Self) -> Array[(@knowledge.Name, String)]
 pub fn Action::attribute(Self, String) -> String?
 pub fn Action::compare(Self, Self) -> Int32
@@ -114,15 +112,11 @@ pub impl Eq for Action
 pub impl Show for Action
 pub impl @debug.Debug for Action
 
-pub struct ActionContext {
-  // private fields
-}
+type ActionContext
 pub fn ActionContext::promise_function_start(Self, UInt64) -> Bool
 pub fn ActionContext::promise_name(Self, UInt64, String) -> Bool
 
-pub struct ActionSet {
-  // private fields
-}
+type ActionSet
 pub fn ActionSet::diff(Self, Self) -> Self
 pub fn ActionSet::empty() -> Self
 pub fn ActionSet::is_empty(Self) -> Bool
@@ -148,9 +142,7 @@ pub fn Outcome::rooter(Self, path? : String) -> @project.ProjectRooter
 pub fn Outcome::symbolizer(Self, path? : String) -> @project.ProjectSymbolizer
 pub fn Outcome::to_repr(Self) -> @debug.Repr
 
-pub struct Pattern {
-  // private fields
-}
+type Pattern
 pub fn Pattern::concat(Self, Self) -> Self
 pub fn Pattern::create(String) -> Self raise PatternError
 pub fn Pattern::empty() -> Self
@@ -171,9 +163,7 @@ pub fn Rule::collapse(Array[Self]) -> Self
 pub fn Rule::empty() -> Self
 pub fn Rule::to_string(Self) -> String
 
-pub struct Rules {
-  // private fields
-}
+type Rules
 pub fn Rules::cases(Self) -> Array[Case]
 pub fn Rules::concat(Self, Self) -> Self
 pub fn Rules::create(ArrayView[Rule]) -> Self

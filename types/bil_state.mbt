@@ -11,7 +11,8 @@ pub extend BilState with Eq::{not_equal, equal}
 pub extend BilState with Debug::{to_repr}
 
 ///|
-pub fn BilState::new() -> BilState {
+#alias(new, pending_deprecated="Use `BilState(...)` instead")
+pub fn BilState::BilState() -> BilState {
   { values_value: Map([]), }
 }
 

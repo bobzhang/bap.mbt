@@ -37,7 +37,8 @@ pub extend ExpContext with Debug::{to_repr}
 ///|
 /// Creates an empty context. The first created result gets the identifier
 /// `succ zero`, as upstream.
-pub fn ExpContext::new() -> ExpContext {
+#alias(new, pending_deprecated="Use `ExpContext(...)` instead")
+pub fn ExpContext::ExpContext() -> ExpContext {
   { vars: BilContext::new(), id: BilResultId::zero().succ(), }
 }
 
@@ -128,7 +129,8 @@ struct Expi {
 
 ///|
 /// Creates an expression interpreter with the given unknown-value hooks.
-pub fn Expi::new(
+#alias(new, pending_deprecated="Use `Expi(...)` instead")
+pub fn Expi::Expi(
   lookup? : (Var) -> @types.BilResultValue,
   load? : (Word) -> @types.BilResultValue,
   unknown? : (String, ValueType) -> @types.BilResultValue,

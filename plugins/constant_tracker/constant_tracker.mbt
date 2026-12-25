@@ -22,7 +22,8 @@ struct ConstantTracker {
 }
 
 ///|
-pub fn ConstantTracker::new() -> ConstantTracker {
+#alias(new, pending_deprecated="Use `ConstantTracker(...)` instead")
+pub fn ConstantTracker::ConstantTracker() -> ConstantTracker {
   { consts: @hashset.HashSet([]), }
 }
 

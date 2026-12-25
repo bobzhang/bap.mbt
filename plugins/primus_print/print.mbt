@@ -256,7 +256,8 @@ pub struct FileSink {
 
 ///|
 /// Creates a file sink; the file is written when a system stops.
-pub fn FileSink::new(path : String) -> FileSink {
+#alias(new, pending_deprecated="Use `FileSink(...)` instead")
+pub fn FileSink::FileSink(path : String) -> FileSink {
   let sink = { path, buffer: StringBuilder(), }
   @primus.system_stop.provider().on_data(_ => sink.flush())
   sink

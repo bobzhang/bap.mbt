@@ -172,7 +172,8 @@ pub(all) struct Attr {
 }
 
 ///|
-pub fn Attr::new(name : String, args~ : Array[String] = []) -> Attr {
+#alias(new, pending_deprecated="Use `Attr(...)` instead")
+pub fn Attr::Attr(name : String, args~ : Array[String] = []) -> Attr {
   { name, args, }
 }
 

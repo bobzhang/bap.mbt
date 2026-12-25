@@ -30,8 +30,9 @@ pub struct ProgressReport {
   tasks : Map[String, ProgressSlot]
   // private fields
 }
+#alias(new, pending_deprecated)
+pub fn ProgressReport::ProgressReport(clock? : () -> Double, write? : (String) -> Unit) -> Self
 pub fn ProgressReport::enable(Self) -> Int32
-pub fn ProgressReport::new(clock? : () -> Double, write? : (String) -> Unit) -> Self
 pub fn ProgressReport::render(Self) -> String
 pub fn ProgressReport::render_progress(Self) -> Unit
 pub fn ProgressReport::tick(Self) -> Unit

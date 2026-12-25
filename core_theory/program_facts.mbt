@@ -269,7 +269,8 @@ pub fn Target::domain() -> @knowledge.Domain[Target] {
 }
 
 ///|
-pub fn SourceFacts::new() -> SourceFacts {
+#alias(new, pending_deprecated="Use `SourceFacts(...)` instead")
+pub fn SourceFacts::SourceFacts() -> SourceFacts {
   let cls = Source::cls()
   let language = Source::language_slot()
   let code = Source::code_slot()
@@ -440,7 +441,8 @@ pub fn SourceFacts::collect_source(
 }
 
 ///|
-pub fn ProgramUnitFacts::new() -> ProgramUnitFacts {
+#alias(new, pending_deprecated="Use `ProgramUnitFacts(...)` instead")
+pub fn ProgramUnitFacts::ProgramUnitFacts() -> ProgramUnitFacts {
   let cls = ProgramUnit::cls()
   let path = ProgramUnit::path_slot()
   let bias = ProgramUnit::bias_slot()

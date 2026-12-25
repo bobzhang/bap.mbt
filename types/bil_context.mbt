@@ -11,7 +11,8 @@ pub extend BilContext with Eq::{not_equal, equal}
 pub extend BilContext with Debug::{to_repr}
 
 ///|
-pub fn BilContext::new() -> BilContext {
+#alias(new, pending_deprecated="Use `BilContext(...)` instead")
+pub fn BilContext::BilContext() -> BilContext {
   { entries: [], }
 }
 

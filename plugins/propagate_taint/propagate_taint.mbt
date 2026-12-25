@@ -35,7 +35,8 @@ pub(all) struct Args {
 
 ///|
 /// The options with the upstream default values.
-pub fn Args::new(
+#alias(new, pending_deprecated="Use `Args(...)` instead")
+pub fn Args::Args(
   max_trace~ : Int32 = 1_000_000,
   max_loop~ : Int32 = 10,
   deterministic~ : Bool = false,

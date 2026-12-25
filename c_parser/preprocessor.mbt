@@ -75,7 +75,8 @@ pub struct Preprocessor {
 /// Creates a preprocessor that reads included files with `read_file` and
 /// searches them in `include_dirs`. `defines` are predefined object-like
 /// macros (`(name, replacement)`).
-pub fn Preprocessor::new(
+#alias(new, pending_deprecated="Use `Preprocessor(...)` instead")
+pub fn Preprocessor::Preprocessor(
   read_file~ : (String) -> String? = _ => None,
   include_dirs~ : Array[String] = [],
   defines~ : Array[(String, String)] = [],

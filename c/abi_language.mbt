@@ -142,7 +142,8 @@ struct Describer {
 ///|
 /// A describer for the given prototype (`Language::install` creates one
 /// per processed subroutine).
-pub fn Describer::new(proto : Proto) -> Describer {
+#alias(new, pending_deprecated="Use `Describer(...)` instead")
+pub fn Describer::Describer(proto : Proto) -> Describer {
   { proto, }
 }
 

@@ -12,7 +12,8 @@ struct GraphBuilder[N, E] {
 
 ///|
 /// A builder of an empty graph.
-pub fn[N : Hash + Eq, E] GraphBuilder::new() -> GraphBuilder[N, E] {
+#alias(new, pending_deprecated="Use `GraphBuilder(...)` instead")
+pub fn[N : Hash + Eq, E] GraphBuilder::GraphBuilder() -> GraphBuilder[N, E] {
   { nodes: [], node_set: Map([]), edges: [], edge_index: Map([]), }
 }
 

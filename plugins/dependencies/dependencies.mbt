@@ -227,7 +227,8 @@ pub struct DependencyCache {
 }
 
 ///|
-pub fn DependencyCache::new() -> DependencyCache {
+#alias(new, pending_deprecated="Use `DependencyCache(...)` instead")
+pub fn DependencyCache::DependencyCache() -> DependencyCache {
   { entries: Map([]), }
 }
 

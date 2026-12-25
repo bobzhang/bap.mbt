@@ -180,7 +180,8 @@ struct Source {
 }
 
 ///|
-pub fn Source::new() -> Source {
+#alias(new, pending_deprecated="Use `Source(...)` instead")
+pub fn Source::Source() -> Source {
   { lastid: 0, ranges: {}, origin: {}, files: {}, inputs: {}, rclass: {}, }
 }
 

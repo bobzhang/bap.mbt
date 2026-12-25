@@ -68,8 +68,9 @@ pub fn Cond::to_int(Self) -> Int32
 pub fn Cond::to_repr(Self) -> @debug.Repr
 
 type ItBlock
+#alias(new, pending_deprecated)
+pub fn ItBlock::ItBlock() -> Self
 pub fn ItBlock::in_block(Self, UInt64) -> Bool
-pub fn ItBlock::new() -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Opcode {

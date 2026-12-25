@@ -60,7 +60,8 @@ pub(all) struct Args {
   interesting : Array[String]
   print_coverage : Bool
 }
-pub fn Args::new(max_trace? : Int32, max_loop? : Int32, deterministic? : Bool, random_seed? : Int32, reg_policy? : @microx.Policy, mem_policy? : @microx.Policy, interesting? : Array[String], print_coverage? : Bool) -> Self
+#alias(new, pending_deprecated)
+pub fn Args::Args(max_trace? : Int32, max_loop? : Int32, deterministic? : Bool, random_seed? : Int32, reg_policy? : @microx.Policy, mem_policy? : @microx.Policy, interesting? : Array[String], print_coverage? : Bool) -> Self
 
 pub(all) enum Point {
   Term(@types.Tid)

@@ -150,7 +150,8 @@ pub impl Show for ForkStatus with fn output(self, logger) {
 /// Creates a fresh machine world for the project. The machine starts in
 /// the restricted mode (as upstream `init_state`); `Machine::run` lifts the
 /// restriction after `boot`.
-pub fn Machine::new(
+#alias(new, pending_deprecated="Use `Machine(...)` instead")
+pub fn Machine::Machine(
   proj : @project.Project,
   args~ : Array[String] = [],
   envp~ : Array[String] = [],

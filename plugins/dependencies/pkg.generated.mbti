@@ -36,7 +36,8 @@ pub fn yaml_unit(DependencyInfo) -> String
 pub struct DependencyCache {
   entries : Map[String, DependencyInfo]
 }
-pub fn DependencyCache::new() -> Self
+#alias(new, pending_deprecated)
+pub fn DependencyCache::DependencyCache() -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum DependencyFormat {

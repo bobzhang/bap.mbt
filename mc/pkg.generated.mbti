@@ -154,12 +154,13 @@ pub fn Provider::lift(Self, Context, Insn) -> Lifted raise LiftError
 pub fn Provider::name(Self) -> String
 
 type Registry
+#alias(new, pending_deprecated)
+pub fn Registry::Registry() -> Self
 pub fn Registry::accepting(Self, Context) -> Array[Provider]
 pub fn Registry::find(Self, String) -> Provider?
 pub fn Registry::global() -> Self
 pub fn Registry::lift(Self, Context, Insn, validate? : Bool) -> Lifted raise LiftError
 pub fn Registry::names(Self) -> Array[String]
-pub fn Registry::new() -> Self
 pub fn Registry::providers(Self) -> Array[Provider]
 pub fn Registry::register(Self, Provider) -> Unit
 pub fn Registry::unregister(Self, String) -> Bool

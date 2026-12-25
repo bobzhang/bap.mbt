@@ -42,7 +42,8 @@ struct ItBlock {
 
 ///|
 /// A fresh IT state (outside of any IT block).
-pub fn ItBlock::new() -> ItBlock {
+#alias(new, pending_deprecated="Use `ItBlock(...)` instead")
+pub fn ItBlock::ItBlock() -> ItBlock {
   { conds: [], next: 0, }
 }
 

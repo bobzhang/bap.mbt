@@ -165,6 +165,8 @@ pub fn MemoryInputReader::uint8() -> Self
 pub fn MemoryInputReader::word(word_size~ : Int32) -> Self
 
 type MemoryTrie[V]
+#alias(new, pending_deprecated)
+pub fn[V] MemoryTrie::MemoryTrie() -> Self[V]
 pub fn[V] MemoryTrie::add(Self[V], Memory, V) -> Unit
 pub fn[V] MemoryTrie::change(Self[V], Memory, (V?) -> V?) -> Unit
 pub fn[V] MemoryTrie::create(word_size? : Int32) -> Result[Self[V], String]
@@ -174,7 +176,6 @@ pub fn[V] MemoryTrie::is_empty(Self[V]) -> Bool
 pub fn[V] MemoryTrie::iter(Self[V], f~ : (ArrayView[@types.Word], V) -> Unit) -> Unit
 pub fn[V] MemoryTrie::length(Self[V]) -> Int32
 pub fn[V] MemoryTrie::longest_match(Self[V], Memory) -> (Int32, V)?
-pub fn[V] MemoryTrie::new() -> Self[V]
 pub fn[V] MemoryTrie::r16() -> Self[V]
 pub fn[V] MemoryTrie::r32() -> Self[V]
 pub fn[V] MemoryTrie::r64() -> Self[V]

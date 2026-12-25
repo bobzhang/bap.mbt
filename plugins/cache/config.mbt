@@ -21,7 +21,8 @@ pub extend Config with Debug::{to_repr}
 
 ///|
 /// A configuration; the defaults are 4 Gb, 25% overhead, GC enabled.
-pub fn Config::new(
+#alias(new, pending_deprecated="Use `Config(...)` instead")
+pub fn Config::Config(
   capacity~ : Int32 = 4 * 1024,
   overhead~ : Int32 = 25,
   gc_enabled~ : Bool = true,

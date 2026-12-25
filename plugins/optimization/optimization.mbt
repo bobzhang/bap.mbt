@@ -326,7 +326,8 @@ pub struct OptimizationCache {
 }
 
 ///|
-pub fn OptimizationCache::new() -> OptimizationCache {
+#alias(new, pending_deprecated="Use `OptimizationCache(...)` instead")
+pub fn OptimizationCache::OptimizationCache() -> OptimizationCache {
   { entries: Map([]), }
 }
 

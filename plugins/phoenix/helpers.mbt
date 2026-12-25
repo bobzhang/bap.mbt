@@ -15,7 +15,8 @@ struct Env {
 ///|
 /// Creates the environment for a project. The symbol table and the CFG
 /// default to the ones reconstructed from the project disassembly.
-pub fn Env::new(
+#alias(new, pending_deprecated="Use `Env(...)` instead")
+pub fn Env::Env(
   project : @project.Project,
   options~ : Options = Options::new(),
   symtab? : @project.ProjectDisassemblySymtab,

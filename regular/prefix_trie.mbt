@@ -29,7 +29,8 @@ fn decode_trie_bytes(key : BytesView) -> String {
 }
 
 ///|
-pub fn[V] PrefixTrie::new() -> PrefixTrie[V] {
+#alias(new, pending_deprecated="Use `PrefixTrie(...)` instead")
+pub fn[V] PrefixTrie::PrefixTrie() -> PrefixTrie[V] {
   { value: None, children: {}, }
 }
 
@@ -213,7 +214,8 @@ fn[V] PrefixTrie::longest_match_bytes(
 }
 
 ///|
-pub fn[V] SuffixTrie::new() -> SuffixTrie[V] {
+#alias(new, pending_deprecated="Use `SuffixTrie(...)` instead")
+pub fn[V] SuffixTrie::SuffixTrie() -> SuffixTrie[V] {
   { trie: PrefixTrie::new(), }
 }
 

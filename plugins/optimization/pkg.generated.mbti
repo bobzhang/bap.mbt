@@ -50,9 +50,10 @@ pub fn JmpUpdate::to_repr(Self) -> @debug.Repr
 pub struct OptimizationCache {
   entries : Map[String, OptimizationData]
 }
+#alias(new, pending_deprecated)
+pub fn OptimizationCache::OptimizationCache() -> Self
 pub fn OptimizationCache::length(Self) -> Int32
 pub fn OptimizationCache::load(Self, String) -> OptimizationData?
-pub fn OptimizationCache::new() -> Self
 pub fn OptimizationCache::save(Self, String, OptimizationData) -> Unit
 
 pub struct OptimizationData {

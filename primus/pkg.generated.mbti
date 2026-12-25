@@ -423,6 +423,8 @@ pub fn Linker::schedule_exec(Machine, Name) -> Unit
 pub fn Linker::unlink(Machine, Name) -> Unit
 
 type Machine
+#alias(new, pending_deprecated)
+pub fn Machine::Machine(@project.Project, args? : Array[String], envp? : Array[String]) -> Self
 pub fn Machine::add_component((Self) -> Unit raise) -> Unit
 pub fn Machine::ancestor(Self, Array[Id]) -> Id
 pub fn Machine::args(Self) -> Array[String]
@@ -440,7 +442,6 @@ pub fn[T] Machine::get_other(Self, Id, State[T]) -> T raise
 pub fn Machine::is_restricted(Self) -> Bool
 pub fn Machine::kill(Self, Id) -> Unit raise
 pub fn[T] Machine::make(Self, Statement[T], T) -> Unit raise
-pub fn Machine::new(@project.Project, args? : Array[String], envp? : Array[String]) -> Self
 pub fn[T] Machine::observe(Self, Observation[T], (T) -> Unit raise) -> Unit
 pub fn Machine::parent(Self) -> Id
 pub fn[T] Machine::post(Self, Statement[T], () -> T raise) -> Unit raise

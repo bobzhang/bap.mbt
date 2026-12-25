@@ -307,8 +307,9 @@ pub(all) struct FormatInfo {
   version : String
   description : String?
 }
+#alias(new, pending_deprecated)
+pub fn FormatInfo::FormatInfo(name~ : String, version~ : String, description? : String) -> Self
 pub fn FormatInfo::equal(Self, Self) -> Bool
-pub fn FormatInfo::new(name~ : String, version~ : String, description? : String) -> Self
 pub fn FormatInfo::not_equal(Self, Self) -> Bool
 pub fn FormatInfo::to_repr(Self) -> @debug.Repr
 pub fn FormatInfo::to_string(Self) -> String
@@ -316,18 +317,21 @@ pub impl Printable for FormatInfo
 
 #derive(@debug.Debug)
 type FormatRegistry
+#alias(new, pending_deprecated)
+pub fn FormatRegistry::FormatRegistry() -> Self
 pub fn FormatRegistry::add_reader(Self, FormatInfo) -> Unit
 pub fn FormatRegistry::add_writer(Self, FormatInfo) -> Unit
 pub fn FormatRegistry::default_reader(Self) -> FormatInfo?
 pub fn FormatRegistry::default_writer(Self) -> FormatInfo?
 pub fn FormatRegistry::find_reader(Self, StringView, version? : String) -> FormatInfo?
 pub fn FormatRegistry::find_writer(Self, StringView, version? : String) -> FormatInfo?
-pub fn FormatRegistry::new() -> Self
 pub fn FormatRegistry::readers(Self) -> Array[FormatInfo]
 pub fn FormatRegistry::to_repr(Self) -> @debug.Repr
 pub fn FormatRegistry::writers(Self) -> Array[FormatInfo]
 
 type PrefixTrie[V]
+#alias(new, pending_deprecated)
+pub fn[V] PrefixTrie::PrefixTrie() -> Self[V]
 pub fn[V] PrefixTrie::add(Self[V], StringView, V) -> Unit
 pub fn[V] PrefixTrie::change(Self[V], StringView, (V?) -> V?) -> Unit
 pub fn[V] PrefixTrie::find(Self[V], StringView) -> V?
@@ -336,7 +340,6 @@ pub fn[V] PrefixTrie::is_empty(Self[V]) -> Bool
 pub fn[V] PrefixTrie::iter(Self[V], f~ : (String, V) -> Unit) -> Unit
 pub fn[V] PrefixTrie::length(Self[V]) -> Int32
 pub fn[V] PrefixTrie::longest_match(Self[V], StringView) -> (Int32, V)?
-pub fn[V] PrefixTrie::new() -> Self[V]
 pub fn[V] PrefixTrie::remove(Self[V], StringView) -> Unit
 
 type SeqGenerator[R, T]
@@ -354,6 +357,8 @@ pub fn[T : Eq, S : Eq] SeqStep::not_equal(Self[T, S], Self[T, S]) -> Bool
 pub fn[T : @debug.Debug, S : @debug.Debug] SeqStep::to_repr(Self[T, S]) -> @debug.Repr
 
 type SuffixTrie[V]
+#alias(new, pending_deprecated)
+pub fn[V] SuffixTrie::SuffixTrie() -> Self[V]
 pub fn[V] SuffixTrie::add(Self[V], StringView, V) -> Unit
 pub fn[V] SuffixTrie::change(Self[V], StringView, (V?) -> V?) -> Unit
 pub fn[V] SuffixTrie::find(Self[V], StringView) -> V?
@@ -362,7 +367,6 @@ pub fn[V] SuffixTrie::is_empty(Self[V]) -> Bool
 pub fn[V] SuffixTrie::iter(Self[V], f~ : (String, V) -> Unit) -> Unit
 pub fn[V] SuffixTrie::length(Self[V]) -> Int32
 pub fn[V] SuffixTrie::longest_match(Self[V], StringView) -> (Int32, V)?
-pub fn[V] SuffixTrie::new() -> Self[V]
 pub fn[V] SuffixTrie::remove(Self[V], StringView) -> Unit
 
 // Type aliases

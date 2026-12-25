@@ -48,8 +48,9 @@ pub struct FileSink {
   path : String
   // private fields
 }
+#alias(new, pending_deprecated)
+pub fn FileSink::FileSink(String) -> Self
 pub fn FileSink::flush(Self) -> Unit
-pub fn FileSink::new(String) -> Self
 pub fn FileSink::write(Self, String) -> Unit
 
 // Type aliases

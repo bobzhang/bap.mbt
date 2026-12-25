@@ -1088,7 +1088,8 @@ struct Loader {
 }
 
 ///|
-pub fn Loader::new(find : (String) -> (String, String)?) -> Loader {
+#alias(new, pending_deprecated="Use `Loader(...)` instead")
+pub fn Loader::Loader(find : (String) -> (String, String)?) -> Loader {
   { find, }
 }
 

@@ -247,9 +247,10 @@ pub(all) struct CType {
   bits : Int32
   alignment : Int32
 }
+#alias(new, pending_deprecated)
+pub fn CType::CType(CTypeKind, bits~ : Int32, alignment? : Int32) -> Self
 pub fn CType::arm_basic(String, lp64? : Bool) -> Self?
 pub fn CType::equal(Self, Self) -> Bool
-pub fn CType::new(CTypeKind, bits~ : Int32, alignment? : Int32) -> Self
 pub fn CType::not_equal(Self, Self) -> Bool
 pub fn CType::to_repr(Self) -> @debug.Repr
 

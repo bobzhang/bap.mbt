@@ -42,7 +42,12 @@ pub extend CType with Eq::{equal, not_equal}
 pub extend CType with Debug::{to_repr}
 
 ///|
-pub fn CType::new(kind : CTypeKind, bits~ : Int32, alignment? : Int32) -> CType {
+#alias(new, pending_deprecated="Use `CType(...)` instead")
+pub fn CType::CType(
+  kind : CTypeKind,
+  bits~ : Int32,
+  alignment? : Int32,
+) -> CType {
   let alignment = match alignment {
     Some(a) => a
     None => bits

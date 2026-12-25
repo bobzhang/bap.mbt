@@ -43,7 +43,8 @@ pub extend Options with Debug::{to_repr}
 
 ///|
 /// Creates options with the upstream defaults.
-pub fn Options::new(
+#alias(new, pending_deprecated="Use `Options(...)` instead")
+pub fn Options::Options(
   output_folder~ : String = "phoenix",
   cfg_format~ : Array[LabelFormat] = [WithName],
   no_resolve~ : Bool = false,

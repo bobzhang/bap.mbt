@@ -24,7 +24,8 @@ pub(all) struct IrInsn {
 pub extend IrInsn with Debug::{to_repr}
 
 ///|
-pub fn IrInsn::new(
+#alias(new, pending_deprecated="Use `IrInsn(...)` instead")
+pub fn IrInsn::IrInsn(
   bil : Array[Stmt],
   addr? : Word,
   insn? : String,

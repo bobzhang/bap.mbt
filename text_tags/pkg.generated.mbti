@@ -31,6 +31,8 @@ pub fn UnknownMode::to_repr(Self) -> @debug.Repr
 
 // Types and methods
 type Formatter
+#alias(new, pending_deprecated)
+pub fn Formatter::Formatter() -> Self
 pub fn Formatter::close_box(Self) -> Unit
 pub fn Formatter::close_tag(Self) -> Unit
 pub fn Formatter::contents(Self) -> String
@@ -42,7 +44,6 @@ pub fn Formatter::get_max_indent(Self) -> Int32
 pub fn Formatter::get_out_functions(Self) -> OutFunctions
 pub fn Formatter::get_print_tags(Self) -> Bool
 pub fn Formatter::get_tag_functions(Self) -> TagFunctions
-pub fn Formatter::new() -> Self
 pub fn Formatter::of_logger(&Logger) -> Self
 pub fn Formatter::of_out_functions(OutFunctions) -> Self
 pub fn Formatter::open_box(Self, Int32) -> Unit

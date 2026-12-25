@@ -183,9 +183,10 @@ pub(all) struct Attr {
   name : String
   args : Array[String]
 }
+#alias(new, pending_deprecated)
+pub fn Attr::Attr(String, args? : Array[String]) -> Self
 pub fn Attr::equal(Self, Self) -> Bool
 pub fn Attr::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
-pub fn Attr::new(String, args? : Array[String]) -> Self
 pub fn Attr::not_equal(Self, Self) -> Bool
 pub fn Attr::output(Self, &Logger) -> Unit
 pub fn Attr::to_json(Self) -> @json.Json
@@ -314,8 +315,9 @@ pub fn[D : Eq, S : Eq] Datum::not_equal(Self[D, S], Self[D, S]) -> Bool
 pub fn[D : @debug.Debug, S : @debug.Debug] Datum::to_repr(Self[D, S]) -> @debug.Repr
 
 type Describer
+#alias(new, pending_deprecated)
+pub fn Describer::Describer(Proto) -> Self
 pub fn Describer::describe(Self, finish? : Arg[Unit], return_~ : (Int32, Int32) -> (CType) -> Arg[Unit], (Int32, Int32) -> (CType) -> Arg[Unit]) -> Arg[Unit]
-pub fn Describer::new(Proto) -> Self
 
 pub(all) struct IdentityMapper {
 }
@@ -468,15 +470,18 @@ pub fn[R : @debug.Debug] Qualifier::to_repr(Self[R]) -> @debug.Repr
 pub struct Search[E] {
   mut found : E?
 }
+#alias(new, pending_deprecated)
+pub fn[E] Search::Search() -> Self[E]
 pub fn[E, M : TypeMapper] Search::find(Self[E], M, CType) -> E? raise
 pub fn[E] Search::finished(Self[E], E) -> Unit raise
-pub fn[E] Search::new() -> Self[E]
 pub fn[E] Search::result(Self[E]) -> E?
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SizeBase {
   model : Model
 }
+#alias(new, pending_deprecated)
+pub fn SizeBase::SizeBase(Model) -> Self
 pub fn SizeBase::alignment(Self, CType) -> @types.Size
 pub fn SizeBase::array(Self, Spec[Qualifier[Bool], ArrayType]) -> Int32?
 pub fn SizeBase::basic(Self, Basic) -> @types.Size
@@ -487,7 +492,6 @@ pub fn SizeBase::equal(Self, Self) -> Bool
 pub fn SizeBase::floating(Self, Basic) -> @types.Size
 pub fn SizeBase::integer(Self, Basic) -> @types.Size
 pub fn SizeBase::model(Self) -> Model
-pub fn SizeBase::new(Model) -> Self
 pub fn SizeBase::not_equal(Self, Self) -> Bool
 pub fn SizeBase::pointer(Self) -> @types.AddrSize
 pub fn SizeBase::real(Self, Basic) -> @types.Size

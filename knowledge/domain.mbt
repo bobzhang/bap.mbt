@@ -12,7 +12,8 @@ struct Domain[T] {
 }
 
 ///|
-pub fn[T] Domain::new(
+#alias(new, pending_deprecated="Use `Domain(...)` instead")
+pub fn[T] Domain::Domain(
   name~ : Name,
   empty~ : T?,
   is_empty~ : (T) -> Bool,

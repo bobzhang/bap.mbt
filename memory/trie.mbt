@@ -27,7 +27,8 @@ pub fn[V] MemoryTrie::create(
 }
 
 ///|
-pub fn[V] MemoryTrie::new() -> MemoryTrie[V] {
+#alias(new, pending_deprecated="Use `MemoryTrie(...)` instead")
+pub fn[V] MemoryTrie::MemoryTrie() -> MemoryTrie[V] {
   memory_trie_make(8)
 }
 

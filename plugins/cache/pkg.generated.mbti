@@ -74,11 +74,12 @@ pub(all) struct Config {
   overhead : Int32
   gc_enabled : Bool
 }
+#alias(new, pending_deprecated)
+pub fn Config::Config(capacity? : Int32, overhead? : Int32, gc_enabled? : Bool) -> Self
 pub fn Config::default() -> Self
 pub fn Config::equal(Self, Self) -> Bool
 pub fn Config::gc_threshold(Self) -> Int32
 pub fn Config::lower_bound(Self) -> Int32
-pub fn Config::new(capacity? : Int32, overhead? : Int32, gc_enabled? : Bool) -> Self
 pub fn Config::not_equal(Self, Self) -> Bool
 pub fn Config::of_bytes(BytesView) -> Self?
 pub fn Config::to_bytes(Self) -> Bytes

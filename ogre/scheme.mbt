@@ -136,7 +136,8 @@ struct Attribute[A, K] {
 ///
 /// Unlike upstream, attributes are ordinary values: there is no need to wrap
 /// them in a thunk.
-pub fn[A, K] Attribute::new(
+#alias(new, pending_deprecated="Use `Attribute(...)` instead")
+pub fn[A, K] Attribute::Attribute(
   name~ : String,
   scheme : Scheme[K],
   cons : (K) -> A,

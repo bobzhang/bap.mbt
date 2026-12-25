@@ -44,7 +44,8 @@ pub(all) struct Params {
   systems : Array[String]
   until_visited : Bool
 }
-pub fn Params::new(argv? : Array[String], envp? : Array[String], entry? : Array[String], in_isolation? : Bool, with_repetitions? : Bool, systems? : Array[String], until_visited? : Bool) -> Self
+#alias(new, pending_deprecated)
+pub fn Params::Params(argv? : Array[String], envp? : Array[String], entry? : Array[String], in_isolation? : Bool, with_repetitions? : Bool, systems? : Array[String], until_visited? : Bool) -> Self
 pub fn Params::to_repr(Self) -> @debug.Repr
 
 // Type aliases

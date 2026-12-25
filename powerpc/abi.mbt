@@ -74,7 +74,8 @@ pub struct Sysv32Abi {
 
 ///|
 /// The System V ABI of 32-bit PowerPC.
-pub fn Sysv32Abi::new() -> Sysv32Abi {
+#alias(new, pending_deprecated="Use `Sysv32Abi(...)` instead")
+pub fn Sysv32Abi::Sysv32Abi() -> Sysv32Abi {
   {
     int_args: Array::makei(8, i => "R\{i + 3}"),
     float_args: Array::makei(8, i => "F\{i + 1}"),

@@ -14,7 +14,8 @@ struct FactTable[K, P] {
 ///|
 /// A view of `slot` in `state` (defaults to a fresh, private knowledge
 /// base).
-pub fn[K, P] FactTable::new(
+#alias(new, pending_deprecated="Use `FactTable(...)` instead")
+pub fn[K, P] FactTable::FactTable(
   slot : Slot[K, P],
   state~ : State = State::new(),
 ) -> FactTable[K, P] {

@@ -308,6 +308,8 @@ pub(all) struct Attr {
   key : String
   value : String
 }
+#alias(new, pending_deprecated)
+pub fn Attr::Attr(key~ : String, value~ : String) -> Self
 pub fn Attr::address(Word) -> Self
 pub fn Attr::background(IrColor) -> Self
 pub fn Attr::color(IrColor) -> Self
@@ -322,7 +324,6 @@ pub fn Attr::insn(String) -> Self
 pub fn Attr::invariant(Exp) -> Self
 pub fn Attr::live() -> Self
 pub fn Attr::mark(value? : String) -> Self
-pub fn Attr::new(key~ : String, value~ : String) -> Self
 pub fn Attr::not_equal(Self, Self) -> Bool
 pub fn Attr::origin(Tid) -> Self
 pub fn Attr::postcondition(Exp) -> Self
@@ -390,10 +391,11 @@ pub fn[T] BapVector::to_string(Self[T], (T) -> String) -> String
 
 #derive(Eq, @debug.Debug)
 type BilContext
+#alias(new, pending_deprecated)
+pub fn BilContext::BilContext() -> Self
 pub fn BilContext::bindings(Self) -> Array[(Var, BilResult)]
 pub fn BilContext::equal(Self, Self) -> Bool
 pub fn BilContext::lookup(Self, Var) -> BilResult?
-pub fn BilContext::new() -> Self
 pub fn BilContext::not_equal(Self, Self) -> Bool
 pub fn BilContext::to_repr(Self) -> @debug.Repr
 pub fn BilContext::update(Self, Var, BilResult) -> Self
@@ -464,13 +466,14 @@ pub fn BilResultValue::to_string(Self) -> String
 
 #derive(Eq, @debug.Debug)
 type BilState
+#alias(new, pending_deprecated)
+pub fn BilState::BilState() -> Self
 pub fn BilState::equal(Self, Self) -> Bool
 pub fn BilState::from_values(Map[String, BilValue]) -> Self
 pub fn BilState::get(Self, String) -> BilValue?
 pub fn BilState::get_memory(Self, String) -> BilMemory?
 pub fn BilState::get_var(Self, Var) -> BilValue?
 pub fn BilState::get_word(Self, String) -> Word?
-pub fn BilState::new() -> Self
 pub fn BilState::not_equal(Self, Self) -> Bool
 pub fn BilState::set(Self, String, BilValue) -> Self
 pub fn BilState::set_var(Self, Var, BilValue) -> Result[Self, String]
@@ -860,7 +863,8 @@ pub(all) struct IrInsn {
   is_call : Bool
   is_barrier : Bool
 }
-pub fn IrInsn::new(Array[Stmt], addr? : Word, insn? : String, is_call? : Bool, is_barrier? : Bool) -> Self
+#alias(new, pending_deprecated)
+pub fn IrInsn::IrInsn(Array[Stmt], addr? : Word, insn? : String, is_call? : Bool, is_barrier? : Bool) -> Self
 pub fn IrInsn::to_repr(Self) -> @debug.Repr
 
 pub(all) enum IrTerm {

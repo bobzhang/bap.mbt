@@ -24,8 +24,9 @@ pub fn DfsNodeInfo::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
 type DfsVisitor[N, E, A]
+#alias(new, pending_deprecated)
+pub fn[N, E, A] DfsVisitor::DfsVisitor(start_tree? : (N, A) -> A, enter_node? : (Int32, N, A) -> A, leave_node? : (Int32, N, A) -> A, enter_edge? : (EdgeKind, Edge[N, E], A) -> A, leave_edge? : (EdgeKind, Edge[N, E], A) -> A) -> Self[N, E, A]
 pub fn[N, E, A] DfsVisitor::identity() -> Self[N, E, A]
-pub fn[N, E, A] DfsVisitor::new(start_tree? : (N, A) -> A, enter_node? : (Int32, N, A) -> A, leave_node? : (Int32, N, A) -> A, enter_edge? : (EdgeKind, Edge[N, E], A) -> A, leave_edge? : (EdgeKind, Edge[N, E], A) -> A) -> Self[N, E, A]
 pub fn[N : @debug.Debug, E : @debug.Debug, A : @debug.Debug] DfsVisitor::to_repr(Self[N, E, A]) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
@@ -34,11 +35,12 @@ pub(all) struct Edge[N, E] {
   dst : N
   label : E
 }
+#alias(new, pending_deprecated)
+pub fn[N, E] Edge::Edge(src~ : N, dst~ : N, label~ : E) -> Self[N, E]
 pub fn[N, E] Edge::create(N, N, E) -> Self[N, E]
 pub fn[N, E] Edge::dst(Self[N, E]) -> N
 pub fn[N : Eq, E : Eq] Edge::equal(Self[N, E], Self[N, E]) -> Bool
 pub fn[N, E] Edge::label(Self[N, E]) -> E
-pub fn[N, E] Edge::new(src~ : N, dst~ : N, label~ : E) -> Self[N, E]
 pub fn[N : Eq, E : Eq] Edge::not_equal(Self[N, E], Self[N, E]) -> Bool
 pub fn[N, E] Edge::src(Self[N, E]) -> N
 pub fn[N : @debug.Debug, E : @debug.Debug] Edge::to_repr(Self[N, E]) -> @debug.Repr
@@ -85,6 +87,8 @@ pub fn[N : Hash + Eq] Frontier::to_string(Self[N], node_to_string~ : (N) -> Stri
 
 #derive(@debug.Debug)
 type Graph[N, E]
+#alias(new, pending_deprecated)
+pub fn[N, E] Graph::Graph() -> Self[N, E]
 pub fn[N : Eq, E] Graph::add_edge(Self[N, E], src~ : N, dst~ : N, label~ : E) -> Self[N, E]
 pub fn[N : Eq, E] Graph::add_node(Self[N, E], N) -> Self[N, E]
 pub fn[N : Eq + Compare, E, F] Graph::compare(Self[N, E], Self[N, F]) -> Int32
@@ -115,7 +119,6 @@ pub fn[N : Eq, E] Graph::inter(Self[N, E], Self[N, E]) -> Self[N, E]
 pub fn[N : Eq, E] Graph::intersect(Self[N, E], Self[N, E]) -> Self[N, E]
 pub fn[N, E] Graph::is_empty(Self[N, E]) -> Bool
 pub fn[N : Hash + Eq, E] Graph::is_reachable(Self[N, E], N, N, rev? : Bool) -> Bool
-pub fn[N, E] Graph::new() -> Self[N, E]
 pub fn[N, E] Graph::node_count(Self[N, E]) -> Int32
 pub fn[N, E] Graph::nodes(Self[N, E]) -> Array[N]
 pub fn[N : Eq, E] Graph::out_degree(Self[N, E], N) -> Int32
@@ -143,13 +146,16 @@ pub fn[N : Eq, E] Graph::update_edge(Self[N, E], N, N, label~ : E) -> Self[N, E]
 pub fn[N, M : Eq, E, F] Graph::view(Self[N, E], node~ : (N) -> M, edge~ : (Edge[N, E]) -> F) -> Self[M, F]
 
 type GraphBuilder[N, E]
+#alias(new, pending_deprecated)
+pub fn[N : Hash + Eq, E] GraphBuilder::GraphBuilder() -> Self[N, E]
 pub fn[N : Hash + Eq, E] GraphBuilder::add_edge(Self[N, E], src~ : N, dst~ : N, label~ : E) -> Unit
 pub fn[N : Hash + Eq, E] GraphBuilder::add_node(Self[N, E], N) -> Unit
-pub fn[N : Hash + Eq, E] GraphBuilder::new() -> Self[N, E]
 pub fn[N, E] GraphBuilder::to_graph(Self[N, E]) -> Graph[N, E]
 
 #derive(Eq, @debug.Debug)
 type GraphPath[E]
+#alias(new, pending_deprecated)
+pub fn[E] GraphPath::GraphPath(ArrayView[E], weight~ : Int32) -> Self[E]
 pub fn[E] GraphPath::edges(Self[E]) -> Array[E]
 pub fn[E] GraphPath::edges_rev(Self[E]) -> Array[E]
 pub fn[E : Eq] GraphPath::equal(Self[E], Self[E]) -> Bool
@@ -157,7 +163,6 @@ pub fn[E] GraphPath::finish(Self[E]) -> E
 pub fn[E] GraphPath::finish_exn(Self[E]) -> E
 pub fn[E] GraphPath::finish_opt(Self[E]) -> E?
 pub fn[E] GraphPath::length(Self[E]) -> Int32
-pub fn[E] GraphPath::new(ArrayView[E], weight~ : Int32) -> Self[E]
 pub fn[E : Eq] GraphPath::not_equal(Self[E], Self[E]) -> Bool
 pub fn[E] GraphPath::start(Self[E]) -> E
 pub fn[E] GraphPath::start_exn(Self[E]) -> E

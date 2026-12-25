@@ -43,7 +43,8 @@ pub extend Edge with Eq::{not_equal, equal}
 pub extend Edge with Debug::{to_repr}
 
 ///|
-pub fn[N, E] Edge::new(src~ : N, dst~ : N, label~ : E) -> Edge[N, E] {
+#alias(new, pending_deprecated="Use `Edge(...)` instead")
+pub fn[N, E] Edge::Edge(src~ : N, dst~ : N, label~ : E) -> Edge[N, E] {
   { src, dst, label, }
 }
 
@@ -81,7 +82,11 @@ pub extend GraphPath with Eq::{not_equal, equal}
 pub extend GraphPath with Debug::{to_repr}
 
 ///|
-pub fn[E] GraphPath::new(edges : ArrayView[E], weight~ : Int32) -> GraphPath[E] {
+#alias(new, pending_deprecated="Use `GraphPath(...)` instead")
+pub fn[E] GraphPath::GraphPath(
+  edges : ArrayView[E],
+  weight~ : Int32,
+) -> GraphPath[E] {
   { edges_value: edges.to_owned(), weight_value: weight, }
 }
 
@@ -161,7 +166,8 @@ struct Graph[N, E] {
 pub extend Graph with Debug::{to_repr}
 
 ///|
-pub fn[N, E] Graph::new() -> Graph[N, E] {
+#alias(new, pending_deprecated="Use `Graph(...)` instead")
+pub fn[N, E] Graph::Graph() -> Graph[N, E] {
   { nodes: [], edges: [], }
 }
 

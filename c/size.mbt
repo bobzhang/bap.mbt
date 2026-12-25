@@ -285,7 +285,8 @@ pub(all) struct SizeBase {
 }
 
 ///|
-pub fn SizeBase::new(model : Model) -> SizeBase {
+#alias(new, pending_deprecated="Use `SizeBase(...)` instead")
+pub fn SizeBase::SizeBase(model : Model) -> SizeBase {
   { model, }
 }
 

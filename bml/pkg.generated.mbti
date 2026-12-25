@@ -65,12 +65,14 @@ pub struct Pattern {
   preds : Array[(@types.IrTerm) -> Bool]
   mappers : Array[(@types.IrTerm) -> @types.IrTerm]
 }
-pub fn Pattern::new(Array[(@types.IrTerm) -> Bool], Array[(@types.IrTerm) -> @types.IrTerm]) -> Self
+#alias(new, pending_deprecated)
+pub fn Pattern::Pattern(Array[(@types.IrTerm) -> Bool], Array[(@types.IrTerm) -> @types.IrTerm]) -> Self
 
 type Registry[T]
+#alias(new, pending_deprecated)
+pub fn[T] Registry::Registry() -> Self[T]
 pub fn[T] Registry::find(Self[T], String) -> T?
 pub fn[T] Registry::list(Self[T]) -> Array[(String, T)]
-pub fn[T] Registry::new() -> Self[T]
 pub fn[T] Registry::register(Self[T], String, T) -> Unit
 
 // Type aliases

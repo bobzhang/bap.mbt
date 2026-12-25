@@ -51,7 +51,8 @@ struct Registry {
 
 ///|
 /// A fresh, empty registry.
-pub fn Registry::new() -> Registry {
+#alias(new, pending_deprecated="Use `Registry(...)` instead")
+pub fn Registry::Registry() -> Registry {
   { providers: [], }
 }
 

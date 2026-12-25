@@ -172,7 +172,8 @@ fn Formatter::make(out : OutFunctions, buffer : StringBuilder?) -> Formatter {
 ///|
 /// Creates a formatter that accumulates its output in a buffer, see
 /// `Formatter::contents`.
-pub fn Formatter::new() -> Formatter {
+#alias(new, pending_deprecated="Use `Formatter(...)` instead")
+pub fn Formatter::Formatter() -> Formatter {
   let buffer = StringBuilder()
   Formatter::make(OutFunctions::of_logger(buffer), Some(buffer))
 }

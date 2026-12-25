@@ -84,7 +84,8 @@ fn program_unit_domain() -> @knowledge.Domain[ProgramUnit?] {
 }
 
 ///|
-pub fn LabelFacts::new() -> LabelFacts {
+#alias(new, pending_deprecated="Use `LabelFacts(...)` instead")
+pub fn LabelFacts::LabelFacts() -> LabelFacts {
   let cls = Label::cls()
   let addr = Label::addr_slot()
   let name = Label::name_slot()

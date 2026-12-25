@@ -370,8 +370,9 @@ pub struct Sysv32Abi {
   gpr_bits : Int32
   fpr_bits : Int32
 }
+#alias(new, pending_deprecated)
+pub fn Sysv32Abi::Sysv32Abi() -> Self
 pub fn Sysv32Abi::layout(Self, ArrayView[AbiValue], ret? : AbiValue, little_endian? : Bool) -> AbiLayout
-pub fn Sysv32Abi::new() -> Self
 
 // Type aliases
 pub type InsnLift = (Cpu, Operands) -> Array[Rtl] raise @mc.LiftError

@@ -92,7 +92,8 @@ struct State {
 
 ///|
 /// An empty knowledge base (`Knowledge.empty`).
-pub fn State::new() -> State {
+#alias(new, pending_deprecated="Use `State(...)` instead")
+pub fn State::State() -> State {
   { env: empty_env, }
 }
 

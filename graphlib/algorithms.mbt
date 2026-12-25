@@ -64,7 +64,8 @@ struct DfsVisitor[N, E, A] {
 pub extend DfsVisitor with Debug::{to_repr}
 
 ///|
-pub fn[N, E, A] DfsVisitor::new(
+#alias(new, pending_deprecated="Use `DfsVisitor(...)` instead")
+pub fn[N, E, A] DfsVisitor::DfsVisitor(
   start_tree~ : (N, A) -> A = dfs_start_tree_identity,
   enter_node~ : (Int32, N, A) -> A = dfs_node_identity,
   leave_node~ : (Int32, N, A) -> A = dfs_node_identity,

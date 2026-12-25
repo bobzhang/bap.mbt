@@ -169,9 +169,10 @@ pub struct Preprocessor {
   once : Map[String, Unit]
   mut depth : Int32
 }
+#alias(new, pending_deprecated)
+pub fn Preprocessor::Preprocessor(read_file? : (String) -> String?, include_dirs? : Array[String], defines? : Array[(String, String)]) -> Self
 pub fn Preprocessor::expand(Self, Array[Token]) -> Array[Token] raise ParseError
 pub fn Preprocessor::macros(Self) -> Map[String, Macro]
-pub fn Preprocessor::new(read_file? : (String) -> String?, include_dirs? : Array[String], defines? : Array[(String, String)]) -> Self
 pub fn Preprocessor::run(Self, String, file? : String) -> Array[Token] raise ParseError
 
 #derive(Eq, @debug.Debug)

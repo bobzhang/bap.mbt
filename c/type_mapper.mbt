@@ -193,7 +193,8 @@ pub struct Search[E] {
 }
 
 ///|
-pub fn[E] Search::new() -> Search[E] {
+#alias(new, pending_deprecated="Use `Search(...)` instead")
+pub fn[E] Search::Search() -> Search[E] {
   { found: None, }
 }
 

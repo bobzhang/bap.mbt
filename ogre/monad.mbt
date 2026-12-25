@@ -19,7 +19,8 @@ struct Context {
 
 ///|
 /// Creates a context over a document.
-pub fn Context::new(doc : Doc) -> Context {
+#alias(new, pending_deprecated="Use `Context(...)` instead")
+pub fn Context::Context(doc : Doc) -> Context {
   { doc, }
 }
 

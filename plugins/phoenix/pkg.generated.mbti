@@ -23,6 +23,8 @@ pub fn store(@project.Project, options? : Options, symtab? : @project.ProjectDis
 
 // Types and methods
 type Env
+#alias(new, pending_deprecated)
+pub fn Env::Env(@project.Project, options? : Options, symtab? : @project.ProjectDisassemblySymtab, cfg? : @project.ProjectDisassemblyCfg) -> Self
 pub fn Env::bil_of_block(Self, @project.ProjectDisassemblyBlock) -> Array[@types.Stmt]
 pub fn Env::bil_page(Self, @project.ProjectDisassemblyFunction) -> String
 pub fn Env::block_name(Self, UInt64) -> String
@@ -31,7 +33,6 @@ pub fn Env::dump_page(Self) -> String
 pub fn Env::function_blocks(Self, @project.ProjectDisassemblyFunction) -> Array[@project.ProjectDisassemblyBlock]
 pub fn Env::functions_json(Self, filename~ : String) -> String
 pub fn Env::index_json(Self, filename~ : String, root~ : String) -> String
-pub fn Env::new(@project.Project, options? : Options, symtab? : @project.ProjectDisassemblySymtab, cfg? : @project.ProjectDisassemblyCfg) -> Self
 pub fn Env::optimize(Self, Array[@types.Stmt]) -> Array[@types.Stmt]
 pub fn Env::pp_cfg(Self, @text_tags.Formatter) -> Unit
 pub fn Env::render(Self, filename~ : String, root~ : String, name? : String) -> Array[(String, String)]
@@ -57,7 +58,8 @@ pub(all) struct Options {
   keep_consts : Bool
   no_optimizations : Bool
 }
-pub fn Options::new(output_folder? : String, cfg_format? : Array[LabelFormat], no_resolve? : Bool, keep_alive? : Bool, no_inline? : Bool, keep_consts? : Bool, no_optimizations? : Bool) -> Self
+#alias(new, pending_deprecated)
+pub fn Options::Options(output_folder? : String, cfg_format? : Array[LabelFormat], no_resolve? : Bool, keep_alive? : Bool, no_inline? : Bool, keep_consts? : Bool, no_optimizations? : Bool) -> Self
 pub fn Options::to_repr(Self) -> @debug.Repr
 
 // Type aliases

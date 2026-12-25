@@ -65,7 +65,8 @@ pub(all) struct Params {
 pub extend Params with Debug::{to_repr}
 
 ///|
-pub fn Params::new(
+#alias(new, pending_deprecated="Use `Params(...)` instead")
+pub fn Params::Params(
   argv~ : Array[String] = [],
   envp~ : Array[String] = [],
   entry~ : Array[String] = [],

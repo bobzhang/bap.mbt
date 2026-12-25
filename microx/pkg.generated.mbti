@@ -18,12 +18,15 @@ pub fn generate(@random.Rand, Policy) -> Int64
 
 // Types and methods
 type Conqueror
+#alias(new, pending_deprecated)
+pub fn Conqueror::Conqueror(deterministic? : Bool, expi? : Expi) -> Self
 pub fn Conqueror::eval(Self, Context, @types.IrTerm) -> Context
 pub fn Conqueror::eval_sub(Self, Context, @types.Term[@types.Sub]) -> Context
-pub fn Conqueror::new(deterministic? : Bool, expi? : Expi) -> Self
 pub fn Conqueror::run(Self, Context) -> Context
 
 type Context
+#alias(new, pending_deprecated)
+pub fn Context::Context(max_steps? : Int32, max_loop? : Int32, main? : @types.Term[@types.Sub], @types.Term[@types.Program]) -> Self
 pub fn Context::add_checkpoint(Self, @types.Tid) -> Self
 pub fn Context::backtrack(Self) -> Self?
 pub fn Context::blk(Self) -> @types.Term[@types.Blk]?
@@ -36,7 +39,6 @@ pub fn Context::leave_sub(Self, @types.Term[@types.Sub]) -> Self
 pub fn Context::lookup(Self, @types.Var) -> @types.BilResult?
 pub fn Context::main(Self) -> @types.Term[@types.Sub]?
 pub fn Context::merge(Self, Self) -> Self
-pub fn Context::new(max_steps? : Int32, max_loop? : Int32, main? : @types.Term[@types.Sub], @types.Term[@types.Program]) -> Self
 pub fn Context::next(Self) -> @types.Tid?
 pub fn Context::program(Self) -> @types.Term[@types.Program]
 pub fn Context::return_(Self) -> Self
@@ -53,6 +55,8 @@ pub fn Context::with_exp_context(Self, ExpContext) -> Self
 
 #derive(Eq, @debug.Debug)
 type ExpContext
+#alias(new, pending_deprecated)
+pub fn ExpContext::ExpContext() -> Self
 pub fn ExpContext::bindings(Self) -> Array[(@types.Var, @types.BilResult)]
 pub fn ExpContext::create_storage(Self, @types.BilResultStorage) -> (Self, @types.BilResult)
 pub fn ExpContext::create_undefined(Self) -> (Self, @types.BilResult)
@@ -60,18 +64,18 @@ pub fn ExpContext::create_value(Self, @types.BilResultValue) -> (Self, @types.Bi
 pub fn ExpContext::create_word(Self, @types.Word) -> (Self, @types.BilResult)
 pub fn ExpContext::equal(Self, Self) -> Bool
 pub fn ExpContext::lookup(Self, @types.Var) -> @types.BilResult?
-pub fn ExpContext::new() -> Self
 pub fn ExpContext::next_id(Self) -> @types.BilResultId
 pub fn ExpContext::not_equal(Self, Self) -> Bool
 pub fn ExpContext::to_repr(Self) -> @debug.Repr
 pub fn ExpContext::update(Self, @types.Var, @types.BilResult) -> Self
 
 type Expi
+#alias(new, pending_deprecated)
+pub fn Expi::Expi(lookup? : (@types.Var) -> @types.BilResultValue, load? : (@types.Word) -> @types.BilResultValue, unknown? : (String, @types.ValueType) -> @types.BilResultValue) -> Self
 pub fn Expi::empty(Self) -> @types.BilResultStorage
 pub fn Expi::eval_exp(Self, ExpContext, @types.Exp) -> (ExpContext, @types.BilResult)
 pub fn Expi::load(Self, ExpContext, @types.BilResultStorage, @types.Word) -> (ExpContext, @types.BilResult)
 pub fn Expi::lookup(Self, ExpContext, @types.Var) -> (ExpContext, @types.BilResult)
-pub fn Expi::new(lookup? : (@types.Var) -> @types.BilResultValue, load? : (@types.Word) -> @types.BilResultValue, unknown? : (String, @types.ValueType) -> @types.BilResultValue) -> Self
 pub fn Expi::store(Self, ExpContext, @types.BilResultStorage, @types.Word, @types.Word) -> (ExpContext, @types.BilResult)
 
 #derive(Eq, @debug.Debug)

@@ -297,7 +297,8 @@ pub fn Binding::to_repr(Self) -> @debug.Repr
 pub struct Closure {
   run : (@primus.Machine, String, Array[@primus.Value], (@primus.Machine, @primus.Value) -> Unit raise) -> Unit raise
 }
-pub fn Closure::new((@primus.Machine, String, Array[@primus.Value], (@primus.Machine, @primus.Value) -> Unit raise) -> Unit raise) -> Self
+#alias(new, pending_deprecated)
+pub fn Closure::Closure((@primus.Machine, String, Array[@primus.Value], (@primus.Machine, @primus.Value) -> Unit raise) -> Unit raise) -> Self
 pub fn Closure::sync((@primus.Machine, String, Array[@primus.Value]) -> @primus.Value raise) -> Self
 
 pub(all) struct Const {
@@ -329,11 +330,12 @@ pub struct Def[T] {
   code : T
   id : Int32
 }
+#alias(new, pending_deprecated)
+pub fn[T] Def::Def(String, docs? : String, attrs? : Attrs, id? : Int32, T) -> Self[T]
 pub fn Def::const_value(Self[Const]) -> Tree
 pub fn[T] Def::context(Self[T]) -> Context
 pub fn Def::macro_apply(Self[Macro], Array[(String, Array[Tree])]) -> Tree raise MacroError
 pub fn Def::macro_bind(Self[Macro], Array[Tree]) -> (Int32, Array[(String, Array[Tree])])?
-pub fn[T] Def::new(String, docs? : String, attrs? : Attrs, id? : Int32, T) -> Self[T]
 pub fn[T] Def::rename(Self[T], String) -> Self[T]
 pub fn Def::with_body(Self[Func], Ast) -> Self[Func]
 
@@ -452,9 +454,10 @@ pub fn Lifter::lift(Self, @knowledge.Name, Array[Operand], pc? : @types.Word, ou
 pub fn Lifter::provider(Self, name? : String) -> @mc.Provider
 
 type Loader
+#alias(new, pending_deprecated)
+pub fn Loader::Loader((String) -> (String, String)?) -> Self
 pub fn Loader::chain(Array[Self]) -> Self
 pub fn Loader::embedded(Array[String]) -> Self
-pub fn Loader::new((String) -> (String, String)?) -> Self
 pub fn Loader::of_files(Array[(String, String)]) -> Self
 pub fn Loader::paths(Array[String]) -> Self
 
@@ -659,13 +662,14 @@ pub(all) struct Signature {
   rest : Typ?
   ret : Typ
 }
+#alias(new, pending_deprecated)
+pub fn Signature::Signature(Array[Typ], rest? : Typ, Typ) -> Self
 pub fn Signature::compare(Self, Self) -> Int32
 pub fn Signature::equal(Self, Self) -> Bool
 pub fn Signature::ge(Self, Self) -> Bool
 pub fn Signature::gt(Self, Self) -> Bool
 pub fn Signature::le(Self, Self) -> Bool
 pub fn Signature::lt(Self, Self) -> Bool
-pub fn Signature::new(Array[Typ], rest? : Typ, Typ) -> Self
 pub fn Signature::not_equal(Self, Self) -> Bool
 pub fn Signature::output(Self, &Logger) -> Unit
 pub fn Signature::to_repr(Self) -> @debug.Repr
@@ -673,6 +677,8 @@ pub fn Signature::to_string(Self) -> String
 pub impl Show for Signature
 
 type Source
+#alias(new, pending_deprecated)
+pub fn Source::Source() -> Self
 pub fn Source::derive_id(Self, Int32) -> Int32
 pub fn Source::filename(Self, Int32) -> String
 pub fn Source::filenames(Self) -> Array[String]
@@ -684,7 +690,6 @@ pub fn Source::lastid(Self) -> Int32
 pub fn Source::load_string(Self, String, String) -> Array[Tree] raise SexpError
 pub fn Source::loc(Self, Int32) -> Loc
 pub fn Source::loc_of_trees(Self, ArrayView[Tree]) -> Loc
-pub fn Source::new() -> Self
 pub fn Source::range(Self, Int32) -> Range
 pub fn Source::read_string(Self, String, file? : String) -> Array[Tree] raise SexpError
 pub fn Source::text_at(Self, Loc) -> String

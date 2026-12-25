@@ -13,7 +13,8 @@ pub extend FormatInfo with Eq::{not_equal, equal}
 pub extend FormatInfo with Debug::{to_repr}
 
 ///|
-pub fn FormatInfo::new(
+#alias(new, pending_deprecated="Use `FormatInfo(...)` instead")
+pub fn FormatInfo::FormatInfo(
   name~ : String,
   version~ : String,
   description? : String,
@@ -45,7 +46,8 @@ struct FormatRegistry {
 pub extend FormatRegistry with Debug::{to_repr}
 
 ///|
-pub fn FormatRegistry::new() -> FormatRegistry {
+#alias(new, pending_deprecated="Use `FormatRegistry(...)` instead")
+pub fn FormatRegistry::FormatRegistry() -> FormatRegistry {
   { readers: [], writers: [], }
 }
 

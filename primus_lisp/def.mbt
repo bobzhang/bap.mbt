@@ -14,7 +14,8 @@ pub struct Def[T] {
 }
 
 ///|
-pub fn[T] Def::new(
+#alias(new, pending_deprecated="Use `Def(...)` instead")
+pub fn[T] Def::Def(
   name : String,
   docs~ : String = "",
   attrs~ : Attrs = Attrs::empty(),
@@ -105,7 +106,8 @@ pub struct Closure {
 
 ///|
 /// Creates a closure from a CPS implementation.
-pub fn Closure::new(
+#alias(new, pending_deprecated="Use `Closure(...)` instead")
+pub fn Closure::Closure(
   run : (
     @primus.Machine,
     String,

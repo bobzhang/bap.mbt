@@ -34,7 +34,8 @@ struct Context {
 ///   `min(10, max_steps / 10)`. Only loops inner to a function are
 ///   detected;
 /// - `main` is the entry subroutine, defaults to the first subroutine.
-pub fn Context::new(
+#alias(new, pending_deprecated="Use `Context(...)` instead")
+pub fn Context::Context(
   max_steps~ : Int32 = 2147483647,
   max_loop? : Int32,
   main? : Term[Sub],
@@ -311,7 +312,8 @@ struct Conqueror {
 
 ///|
 /// Creates a conqueror.
-pub fn Conqueror::new(
+#alias(new, pending_deprecated="Use `Conqueror(...)` instead")
+pub fn Conqueror::Conqueror(
   deterministic~ : Bool = false,
   expi~ : Expi = Expi::new(),
 ) -> Conqueror {

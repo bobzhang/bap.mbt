@@ -38,7 +38,8 @@ struct Registry[T] {
 
 ///|
 /// Creates an empty registry.
-pub fn[T] Registry::new() -> Registry[T] {
+#alias(new, pending_deprecated="Use `Registry(...)` instead")
+pub fn[T] Registry::Registry() -> Registry[T] {
   { registered: Map([]), }
 }
 

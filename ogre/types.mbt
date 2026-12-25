@@ -101,7 +101,8 @@ pub(all) struct Header {
 }
 
 ///|
-pub fn Header::new(name : String, typ : Typ) -> Header {
+#alias(new, pending_deprecated="Use `Header(...)` instead")
+pub fn Header::Header(name : String, typ : Typ) -> Header {
   { name, typ, }
 }
 

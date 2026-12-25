@@ -18,7 +18,8 @@ struct Enum {
 
 ///|
 /// A fresh enumeration containing only `:unknown` (`Enum.Make ()`).
-pub fn Enum::new() -> Enum {
+#alias(new, pending_deprecated="Use `Enum(...)` instead")
+pub fn Enum::Enum() -> Enum {
   { elements: Map::from_array([(Name::read(":unknown"), ())]), }
 }
 

@@ -30,7 +30,8 @@ pub struct Pattern {
 
 ///|
 /// Creates a pattern.
-pub fn Pattern::new(
+#alias(new, pending_deprecated="Use `Pattern(...)` instead")
+pub fn Pattern::Pattern(
   preds : Array[Predicate],
   mappers : Array[Mapper],
 ) -> Pattern {

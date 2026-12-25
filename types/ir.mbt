@@ -305,7 +305,8 @@ pub extend Attr with Eq::{not_equal, equal}
 pub extend Attr with Debug::{to_repr}
 
 ///|
-pub fn Attr::new(key~ : String, value~ : String) -> Attr {
+#alias(new, pending_deprecated="Use `Attr(...)` instead")
+pub fn Attr::Attr(key~ : String, value~ : String) -> Attr {
   { key, value, }
 }
 

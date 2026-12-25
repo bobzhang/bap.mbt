@@ -58,7 +58,12 @@ pub(all) struct Signature {
 }
 
 ///|
-pub fn Signature::new(args : Array[Typ], rest? : Typ, ret : Typ) -> Signature {
+#alias(new, pending_deprecated="Use `Signature(...)` instead")
+pub fn Signature::Signature(
+  args : Array[Typ],
+  rest? : Typ,
+  ret : Typ,
+) -> Signature {
   { args, rest, ret, }
 }
 

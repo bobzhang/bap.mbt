@@ -31,7 +31,8 @@ struct Documentation {
 let rule_registry : Map[String, Rule] = Map([])
 
 ///|
-pub fn Documentation::new() -> Documentation {
+#alias(new, pending_deprecated="Use `Documentation(...)` instead")
+pub fn Documentation::Documentation() -> Documentation {
   { _unit: (), }
 }
 

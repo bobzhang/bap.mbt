@@ -61,19 +61,21 @@ pub impl Show for OgreError
 
 // Types and methods
 type Attribute[A, K]
+#alias(new, pending_deprecated)
+pub fn[A, K] Attribute::Attribute(name~ : String, Scheme[K], (K) -> A) -> Self[A, K]
 #alias("_[_]")
 pub fn[A, K, T] Attribute::get(Self[A, K], Field[T]) -> Exp
 pub fn[A, K] Attribute::name(Self[A, K]) -> String
-pub fn[A, K] Attribute::new(name~ : String, Scheme[K], (K) -> A) -> Self[A, K]
 pub fn[A, K] Attribute::pack(Self[A, K], K) -> Entry
 pub fn[A, K] Attribute::read(Self[A, K], Entry) -> A?
 pub fn[A, K] Attribute::signature(Self[A, K]) -> Array[Header]
 
 type Context
+#alias(new, pending_deprecated)
+pub fn Context::Context(Doc) -> Self
 pub fn[T] Context::collect(Self, Query[T]) -> Array[T] raise OgreError
 pub fn Context::doc(Self) -> Doc
 pub fn[T, B] Context::foreach(Self, Query[T], (T) -> B) -> Array[B] raise OgreError
-pub fn Context::new(Doc) -> Self
 pub fn[A, K] Context::provide(Self, Attribute[A, K], K) -> Unit raise OgreError
 pub fn[A, K] Context::request(Self, Attribute[A, K], that? : (A) -> Bool) -> A? raise OgreError
 pub fn[A, K] Context::require(Self, Attribute[A, K], that? : (A) -> Bool) -> A raise OgreError
@@ -144,8 +146,9 @@ pub(all) struct Header {
   name : String
   typ : Typ
 }
+#alias(new, pending_deprecated)
+pub fn Header::Header(String, Typ) -> Self
 pub fn Header::equal(Self, Self) -> Bool
-pub fn Header::new(String, Typ) -> Self
 pub fn Header::not_equal(Self, Self) -> Bool
 pub fn Header::to_repr(Self) -> @debug.Repr
 

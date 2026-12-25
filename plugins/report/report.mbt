@@ -55,7 +55,8 @@ fn default_write(text : String) -> Unit {
 ///|
 /// Creates a renderer; `clock` returns the current time in seconds and
 /// `write` receives the rendered (ANSI) text.
-pub fn ProgressReport::new(
+#alias(new, pending_deprecated="Use `ProgressReport(...)` instead")
+pub fn ProgressReport::ProgressReport(
   clock~ : () -> Double = wall_clock,
   write~ : (String) -> Unit = default_write,
 ) -> ProgressReport {

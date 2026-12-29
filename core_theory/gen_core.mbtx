@@ -1,0 +1,927 @@
+----
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/env",
+}
+----
+
+///|
+/// Generates the Core Theory record, its accessor methods, the Empty theory
+/// and the theory join for `core_theory` (see `bap_core_theory_definition.ml`,
+/// `bap_core_theory_empty.ml` and `bap_core_theory_manager.ml` upstream).
+let usage : String =
+  #|Generates `theory_core.mbt`, `theory_empty.mbt`, and `theory_join.mbt`
+  #|for `core_theory`.
+  #|
+  #|Usage:
+  #|    moon run --target wasm core_theory/gen_core.mbtx [-- OUT_DIR]
+
+///|
+priv enum Kind {
+  P
+  E
+  S
+  W
+  V
+  L
+  ES
+  I
+  PA
+}
+
+///|
+fn Kind::ty(self : Kind) -> String {
+  match self {
+    P => "Pure"
+    E => "Eff"
+    S => "Sort"
+    W => "@bitvec.BitVec"
+    V => "Var"
+    L => "Label"
+    ES => "EffectSort"
+    I => "Int32"
+    PA => "Array[Pure]"
+  }
+}
+
+///|
+priv enum EmptyRule {
+  Bool
+  RMode
+  Sort
+  Var
+  Vals
+  FBits
+  Bot
+  Perform
+  Arg(String)
+  EArg(String)
+}
+
+///|
+priv struct Op {
+  group : String
+  name : String
+  params : Array[(String, Kind)]
+  res : Kind
+  empty : EmptyRule
+  doc : String
+}
+
+///|
+fn parse_kind(code : String) -> Kind {
+  match code {
+    "P" => P
+    "E" => E
+    "S" => S
+    "W" => W
+    "V" => V
+    "L" => L
+    "ES" => ES
+    "I" => I
+    "PA" => PA
+    _ => abort("unknown kind: \{code}")
+  }
+}
+
+///|
+fn add_op(
+  ops : Array[Op],
+  group : String,
+  name : String,
+  params : String,
+  res : Kind,
+  empty : EmptyRule,
+  doc : String,
+) -> Unit {
+  let ps : Array[(String, Kind)] = []
+  if params != "" {
+    for part in params.split(" ") {
+      let s = part.to_owned()
+      if s == "" {
+        continue
+      }
+      match s.split_once(":") {
+        Some((n, k)) => ps.push((n.to_owned(), parse_kind(k.to_owned())))
+        None => abort("invalid param spec: \{s}")
+      }
+    }
+  }
+  ops.push({ group, name, params: ps, res, empty, doc, })
+}
+
+///|
+fn build_ops() -> Array[Op] {
+  let ops : Array[Op] = []
+  let op = (group, name, params, res, empty, doc) => {
+    add_op(ops, group, name, params, res, empty, doc)
+  }
+  // Init
+  op(
+    "Init",
+    "var_",
+    "v:V",
+    P,
+    Var,
+    "`var v` is the value of the variable `v` (upstream `var`).",
+  )
+  op("Init", "unk", "s:S", P, Sort, "`unk s` is an unknown value of sort `s`.")
+  op(
+    "Init",
+    "let_",
+    "v:V x:P body:P",
+    P,
+    Arg("body"),
+    "`let_ v x body` binds the value of `x` to `v` in `body`.",
+  )
+  op(
+    "Init",
+    "ite",
+    "c:P x:P y:P",
+    P,
+    Arg("x"),
+    "`ite c x y` is `x` if `c` evaluates to `b1`, else `y`.",
+  )
+  // Bool
+  op("Bool", "b0", "", P, Bool, "`b0` is false (the zero bit).")
+  op("Bool", "b1", "", P, Bool, "`b1` is true (the one bit).")
+  op("Bool", "inv", "x:P", P, Bool, "`inv x` inverts `x`.")
+  op(
+    "Bool",
+    "and_",
+    "x:P y:P",
+    P,
+    Bool,
+    "`and_ x y` is the conjunction of `x` and `y`.",
+  )
+  op(
+    "Bool",
+    "or_",
+    "x:P y:P",
+    P,
+    Bool,
+    "`or_ x y` is the disjunction of `x` and `y`.",
+  )
+  // Bitv
+  op(
+    "Bitv",
+    "int",
+    "s:S x:W",
+    P,
+    Sort,
+    "`int s x` is the bitvector constant `x` of sort `s`.",
+  )
+  op(
+    "Bitv",
+    "msb",
+    "x:P",
+    P,
+    Bool,
+    "`msb x` is the most significant bit of `x`.",
+  )
+  op(
+    "Bitv",
+    "lsb",
+    "x:P",
+    P,
+    Bool,
+    "`lsb x` is the least significant bit of `x`.",
+  )
+  op(
+    "Bitv",
+    "neg",
+    "x:P",
+    P,
+    Arg("x"),
+    "`neg x` is the two-complement unary minus.",
+  )
+  op(
+    "Bitv",
+    "not",
+    "x:P",
+    P,
+    Arg("x"),
+    "`not x` is the one-complement negation.",
+  )
+  for
+    pair in [
+      ("add", "addition"),
+      ("sub", "subtraction"),
+      ("mul", "multiplication"),
+      ("div", "unsigned division (division by zero is all ones)"),
+      ("sdiv", "signed division"),
+      ("modulo", "unsigned remainder"),
+      ("smodulo", "signed remainder (the sign follows the dividend)"),
+      ("logand", "bitwise and"),
+      ("logor", "bitwise or"),
+      ("logxor", "bitwise xor"),
+    ] {
+    let (n, d) = pair
+    op(
+      "Bitv",
+      n,
+      "x:P y:P",
+      P,
+      Arg("x"),
+      "`\{n} x y` is the \{d} modulo `2^size`.",
+    )
+  }
+  op(
+    "Bitv",
+    "shiftr",
+    "fill:P x:P m:P",
+    P,
+    Arg("x"),
+    "`shiftr fill x m` shifts `x` right by `m` bits filling with `fill`.",
+  )
+  op(
+    "Bitv",
+    "shiftl",
+    "fill:P x:P m:P",
+    P,
+    Arg("x"),
+    "`shiftl fill x m` shifts `x` left by `m` bits filling with `fill`.",
+  )
+  op(
+    "Bitv",
+    "sle",
+    "x:P y:P",
+    P,
+    Bool,
+    "`sle x y` is the signed less than or equal predicate.",
+  )
+  op(
+    "Bitv",
+    "ule",
+    "x:P y:P",
+    P,
+    Bool,
+    "`ule x y` is the unsigned less than or equal predicate.",
+  )
+  op(
+    "Bitv",
+    "cast",
+    "s:S fill:P x:P",
+    P,
+    Sort,
+    "`cast s fill x` casts `x` to sort `s`, prepending bits `fill` when widening.",
+  )
+  op(
+    "Bitv",
+    "concat",
+    "s:S xs:PA",
+    P,
+    Sort,
+    "`concat s xs` concatenates `xs` (the first is the most significant) and casts the result to `s`.",
+  )
+  op(
+    "Bitv",
+    "append",
+    "s:S x:P y:P",
+    P,
+    Sort,
+    "`append s x y` puts `x` in the most significant part, `y` in the least, and casts to `s`.",
+  )
+  // Memory
+  op(
+    "Memory",
+    "load",
+    "mem:P key:P",
+    P,
+    Vals,
+    "`load mem key` is the value associated with `key` in `mem`.",
+  )
+  op(
+    "Memory",
+    "store",
+    "mem:P key:P x:P",
+    P,
+    Arg("mem"),
+    "`store mem key x` is `mem` with `key` associated with `x`.",
+  )
+  // Effect
+  op(
+    "Effect",
+    "perform",
+    "s:ES",
+    E,
+    Perform,
+    "`perform s` performs a generic effect of sort `s`.",
+  )
+  op(
+    "Effect",
+    "set",
+    "v:V x:P",
+    E,
+    Bot,
+    "`set v x` stores the value of `x` in the variable `v`.",
+  )
+  op(
+    "Effect",
+    "jmp",
+    "dst:P",
+    E,
+    Bot,
+    "`jmp dst` passes the control to the program located at `dst`.",
+  )
+  op(
+    "Effect",
+    "goto",
+    "lbl:L",
+    E,
+    Bot,
+    "`goto lbl` passes the control to the program labeled with `lbl`.",
+  )
+  op(
+    "Effect",
+    "seq",
+    "x:E y:E",
+    E,
+    EArg("x"),
+    "`seq x y` performs `x`, then `y`.",
+  )
+  op(
+    "Effect",
+    "blk",
+    "lbl:L data:E ctrl:E",
+    E,
+    Bot,
+    "`blk lbl data ctrl` is an (optionally labeled, see `Label::null`) block of effects.",
+  )
+  op(
+    "Effect",
+    "repeat",
+    "c:P body:E",
+    E,
+    Bot,
+    "`repeat c body` repeats `body` while `c` holds.",
+  )
+  op(
+    "Effect",
+    "branch",
+    "c:P x:E y:E",
+    E,
+    EArg("x"),
+    "`branch c x y` performs `x` if `c` holds, else `y`.",
+  )
+  // Basic
+  op(
+    "Basic",
+    "zero",
+    "s:S",
+    P,
+    Sort,
+    "`zero s` is the zero bitvector of sort `s`.",
+  )
+  op("Basic", "is_zero", "x:P", P, Bool, "`is_zero x` holds if `x` is zero.")
+  op(
+    "Basic",
+    "non_zero",
+    "x:P",
+    P,
+    Bool,
+    "`non_zero x` holds if `x` is not zero.",
+  )
+  op("Basic", "succ", "x:P", P, Arg("x"), "`succ x` is `x + 1`.")
+  op("Basic", "pred", "x:P", P, Arg("x"), "`pred x` is `x - 1`.")
+  op("Basic", "nsucc", "x:P n:I", P, Arg("x"), "`nsucc x n` is `x + n`.")
+  op("Basic", "npred", "x:P n:I", P, Arg("x"), "`npred x n` is `x - n`.")
+  op(
+    "Basic",
+    "high",
+    "s:S x:P",
+    P,
+    Sort,
+    "`high s x` is the `size s` most significant bits of `x`.",
+  )
+  op(
+    "Basic",
+    "low",
+    "s:S x:P",
+    P,
+    Sort,
+    "`low s x` is the `size s` least significant bits of `x`.",
+  )
+  op(
+    "Basic",
+    "signed",
+    "s:S x:P",
+    P,
+    Sort,
+    "`signed s x` casts `x` to `s` with sign extension.",
+  )
+  op(
+    "Basic",
+    "unsigned",
+    "s:S x:P",
+    P,
+    Sort,
+    "`unsigned s x` casts `x` to `s` with zero extension.",
+  )
+  op(
+    "Basic",
+    "extract",
+    "s:S hi:P lo:P x:P",
+    P,
+    Sort,
+    "`extract s hi lo x` is the bits `hi..lo` of `x` casted to `s`.",
+  )
+  op(
+    "Basic",
+    "loadw",
+    "s:S dir:P mem:P key:P",
+    P,
+    Sort,
+    "`loadw s dir mem key` loads a word of sort `s` (big endian if `dir` holds).",
+  )
+  op(
+    "Basic",
+    "storew",
+    "dir:P mem:P key:P x:P",
+    P,
+    Arg("mem"),
+    "`storew dir mem key x` stores the word `x` (big endian if `dir` holds).",
+  )
+  op(
+    "Basic",
+    "arshift",
+    "x:P m:P",
+    P,
+    Arg("x"),
+    "`arshift x m` is the arithmetic right shift.",
+  )
+  op(
+    "Basic",
+    "rshift",
+    "x:P m:P",
+    P,
+    Arg("x"),
+    "`rshift x m` is the logical right shift.",
+  )
+  op(
+    "Basic",
+    "lshift",
+    "x:P m:P",
+    P,
+    Arg("x"),
+    "`lshift x m` is the left shift.",
+  )
+  for
+    pair in [
+      ("eq", "equality"),
+      ("neq", "disequality"),
+      ("slt", "signed less than"),
+      ("ult", "unsigned less than"),
+      ("sgt", "signed greater than"),
+      ("ugt", "unsigned greater than"),
+      ("sge", "signed greater or equal"),
+      ("uge", "unsigned greater or equal"),
+    ] {
+    let (n, d) = pair
+    op("Basic", n, "x:P y:P", P, Bool, "`\{n} x y` is the \{d} predicate.")
+  }
+  // Fbasic
+  op(
+    "Fbasic",
+    "float",
+    "s:S x:P",
+    P,
+    Sort,
+    "`float s x` interprets the bitvector `x` as a float of sort `s`.",
+  )
+  op(
+    "Fbasic",
+    "fbits",
+    "x:P",
+    P,
+    FBits,
+    "`fbits x` is the bitvector representation of the float `x`.",
+  )
+  for
+    pair in [
+      ("is_finite", "finite"),
+      ("is_nan", "not a number"),
+      ("is_inf", "an infinity"),
+      ("is_fzero", "a zero"),
+      ("is_fpos", "positive"),
+      ("is_fneg", "negative"),
+    ] {
+    let (n, d) = pair
+    op("Fbasic", n, "x:P", P, Bool, "`\{n} x` holds if `x` is \{d}.")
+  }
+  for
+    pair in [
+      ("rne", "round to nearest, ties to even"),
+      ("rna", "round to nearest, ties away"),
+      ("rtp", "round towards positive"),
+      ("rtn", "round towards negative"),
+      ("rtz", "round towards zero"),
+    ] {
+    let (n, d) = pair
+    op("Fbasic", n, "", P, RMode, "`\{n}`: \{d}.")
+  }
+  op(
+    "Fbasic",
+    "requal",
+    "x:P y:P",
+    P,
+    Bool,
+    "`requal x y` holds if the rounding modes are equal.",
+  )
+  op(
+    "Fbasic",
+    "cast_float",
+    "s:S rm:P x:P",
+    P,
+    Sort,
+    "`cast_float s rm x` is the unsigned integer `x` as a float of sort `s`.",
+  )
+  op(
+    "Fbasic",
+    "cast_sfloat",
+    "s:S rm:P x:P",
+    P,
+    Sort,
+    "`cast_sfloat s rm x` is the signed integer `x` as a float of sort `s`.",
+  )
+  op(
+    "Fbasic",
+    "cast_int",
+    "s:S rm:P x:P",
+    P,
+    Sort,
+    "`cast_int s rm x` is the float `x` as an unsigned integer of sort `s`.",
+  )
+  op(
+    "Fbasic",
+    "cast_sint",
+    "s:S rm:P x:P",
+    P,
+    Sort,
+    "`cast_sint s rm x` is the float `x` as a signed integer of sort `s`.",
+  )
+  op("Fbasic", "fneg", "x:P", P, Arg("x"), "`fneg x` is `-x`.")
+  op(
+    "Fbasic",
+    "fabs",
+    "x:P",
+    P,
+    Arg("x"),
+    "`fabs x` is the absolute value of `x`.",
+  )
+  for
+    pair in [("fadd", "add"), ("fsub", "sub"), ("fmul", "mul"), ("fdiv", "div")] {
+    let (n, short) = pair
+    op(
+      "Fbasic",
+      n,
+      "rm:P x:P y:P",
+      P,
+      Arg("x"),
+      "`\{n} rm x y` is the floating-point \{short} rounded with `rm`.",
+    )
+  }
+  op(
+    "Fbasic",
+    "fsqrt",
+    "rm:P x:P",
+    P,
+    Arg("x"),
+    "`fsqrt rm x` is the square root of `x`.",
+  )
+  op(
+    "Fbasic",
+    "fmodulo",
+    "rm:P x:P y:P",
+    P,
+    Arg("x"),
+    "`fmodulo rm x y` is the floating-point remainder.",
+  )
+  op(
+    "Fbasic",
+    "fmad",
+    "rm:P x:P y:P z:P",
+    P,
+    Arg("x"),
+    "`fmad rm x y z` is `x * y + z` rounded once.",
+  )
+  op(
+    "Fbasic",
+    "fround",
+    "rm:P x:P",
+    P,
+    Arg("x"),
+    "`fround rm x` rounds `x` to an integral float.",
+  )
+  op(
+    "Fbasic",
+    "fconvert",
+    "s:S rm:P x:P",
+    P,
+    Sort,
+    "`fconvert s rm x` converts the float `x` to the float sort `s`.",
+  )
+  op(
+    "Fbasic",
+    "fsucc",
+    "x:P",
+    P,
+    Arg("x"),
+    "`fsucc x` is the least float greater than `x`.",
+  )
+  op(
+    "Fbasic",
+    "fpred",
+    "x:P",
+    P,
+    Arg("x"),
+    "`fpred x` is the greatest float less than `x`.",
+  )
+  op(
+    "Fbasic",
+    "forder",
+    "x:P y:P",
+    P,
+    Bool,
+    "`forder x y` holds if `x` is strictly less than `y`.",
+  )
+  // Float
+  for n in ["pow", "compound", "rootn", "pown", "hypot"] {
+    op("Float", n, "rm:P x:P y:P", P, Arg("x"), "`\{n} rm x y`.")
+  }
+  op("Float", "rsqrt", "rm:P x:P", P, Arg("x"), "`rsqrt rm x` is `1 / sqrt x`.")
+  // Trans
+  for
+    n in [
+      "exp", "expm1", "exp2", "exp2m1", "exp10", "exp10m1", "log", "log2", "log10",
+      "logp1", "log2p1", "log10p1", "sin", "cos", "tan", "sinpi", "cospi", "atanpi",
+    ] {
+    op("Trans", n, "rm:P x:P", P, Arg("x"), "`\{n} rm x`.")
+  }
+  op("Trans", "atan2pi", "rm:P x:P y:P", P, Arg("x"), "`atan2pi rm x y`.")
+  for n in ["asin", "acos", "atan"] {
+    op("Trans", n, "rm:P x:P", P, Arg("x"), "`\{n} rm x`.")
+  }
+  op("Trans", "atan2", "rm:P x:P y:P", P, Arg("x"), "`atan2 rm x y`.")
+  for n in ["sinh", "cosh", "tanh", "asinh", "acosh", "atanh"] {
+    op("Trans", n, "rm:P x:P", P, Arg("x"), "`\{n} rm x`.")
+  }
+  ops
+}
+
+///|
+fn group_doc(group : String) -> String {
+  match group {
+    "Init" => "The initial theory (`Init`)."
+    "Bool" => "The theory of booleans (`Bool`)."
+    "Bitv" => "The theory of bitvectors (`Bitv`)."
+    "Memory" => "The theory of memories (`Memory`)."
+    "Effect" => "The theory of effects (`Effect`)."
+    "Basic" =>
+      "The Basic theory of bitvector machines (`Basic`), derivable from the Minimal theory with `Core::basic`."
+    "Fbasic" => "The basic theory of floating points (`Fbasic`)."
+    "Float" => "The theory of floating points (`Float`)."
+    "Trans" => "The theory of transcendental functions (`Trans`)."
+    _ => abort("unknown group: \{group}")
+  }
+}
+
+///|
+fn field_type(ps : Array[(String, Kind)], res : Kind) -> String {
+  if ps.is_empty() {
+    res.ty()
+  } else {
+    let tys = ps.map(p => p.1.ty()).join(", ")
+    "(\{tys}) -> \{res.ty()}"
+  }
+}
+
+///|
+fn gen_core(ops : Array[Op]) -> String {
+  let out : Array[String] = [
+    (
+      #|// Generated by gen_core.mbtx from the upstream Core signatures
+      #|// (bap_core_theory_definition.ml); edit the generator, not this file.
+      #|
+      #|///|
+      #|/// A term of the theory (`'a pure = 'a value knowledge`): a knowledge
+      #|/// computation that evaluates to a value. Terms are not evaluated until
+      #|/// they are applied to the knowledge base state, so that a theory can
+      #|/// decide which subterms to evaluate (and how many times).
+      #|pub type Pure = (@knowledge.State) -> Value raise
+      #|
+      #|///|
+      #|/// An effectful term of the theory (`'a eff = 'a effect knowledge`).
+      #|pub type Eff = (@knowledge.State) -> Effect raise
+      #|
+      #|///|
+      #|/// An instance of the Core Theory (`module type Core`): a record of the
+      #|/// denotations of all Core Theory operations.
+      #|///
+      #|/// The record includes the `Init`, `Bool`, `Bitv`, `Memory` and `Effect`
+      #|/// signatures (together the `Minimal` theory), the `Basic` theory, the
+      #|/// floating-point theories `Fbasic` and `Float` and the transcendental
+      #|/// theory `Trans`. Sorts are not statically indexed in the port: each
+      #|/// term carries its sort at run time (`Value::sort`).
+      #|///
+      #|/// A theory is usually written as an update of an existing one, e.g.,
+      #|/// `{ ..Core::empty(), add: ..., sub: ... }` (the analog of `include
+      #|/// Theory.Empty`), or derived from a minimal one with `Core::basic`.
+      #|/// Operations are called with the methods of the same name
+      #|/// (`core.add(x, y)`); the fields are exposed for record updates.
+      #|pub(all) struct Core {
+    ),
+  ]
+  let mut group = ""
+  for op in ops {
+    if op.group != group {
+      out.push("  // \{group_doc(op.group)}")
+      group = op.group
+    }
+    out.push("  /// \{op.doc}")
+    out.push("  \{op.name} : \{field_type(op.params, op.res)}")
+  }
+  out.push("}\n")
+  for op in ops {
+    let params = op.params.map(p => ", \{p.0} : \{p.1.ty()}").join("")
+    let call = if op.params.is_empty() {
+      "self.\{op.name}"
+    } else {
+      let args = op.params.map(p => p.0).join(", ")
+      "(self.\{op.name})(\{args})"
+    }
+    out.push("///|")
+    out.push("/// \{op.doc}")
+    let sig = "pub fn Core::\{op.name}(self : Core\{params}) -> \{op.res.ty()} {"
+    if sig.length() <= 82 {
+      out.push("\{sig}\n  \{call}\n}\n")
+    } else {
+      let multiline = StringBuilder()
+      multiline.write_string("pub fn Core::\{op.name}(\n  self : Core,\n")
+      for p in op.params {
+        multiline.write_string("  \{p.0} : \{p.1.ty()},\n")
+      }
+      multiline.write_string(") -> \{op.res.ty()} {\n  \{call}\n}\n")
+      out.push(multiline.to_string())
+    }
+  }
+  out.join("\n")
+}
+
+///|
+fn empty_body(op : Op) -> String {
+  let (used, body) : (String?, String) = match op.empty {
+    Bool => (None, "_ => Value::empty(Sort::bool())")
+    RMode => (None, "_ => Value::empty(Sort::rmode())")
+    Sort => (Some("s"), "_ => Value::empty(s)")
+    Var => (Some("v"), "_ => Value::empty(v.sort())")
+    Vals =>
+      (Some("mem"), "state => Value::empty(sort_mem_values(mem(state).sort()))")
+    FBits =>
+      (Some("x"), "state => Value::empty(sort_float_bits(x(state).sort()))")
+    Bot => (None, "_ => Effect::empty(EffectSort::bot())")
+    Perform => (Some("s"), "_ => Effect::empty(s)")
+    Arg(name) => (Some(name), "state => Value::empty(\{name}(state).sort())")
+    EArg(name) => (Some(name), "state => Effect::empty(\{name}(state).sort())")
+  }
+  if op.params.is_empty() {
+    return body
+  }
+  let args = op.params.map(p => if used == Some(p.0) { p.0 } else { "_" })
+  let lhs = if args.length() == 1 {
+    args[0]
+  } else {
+    "(" + args.join(", ") + ")"
+  }
+  "\{lhs} => \{body}"
+}
+
+///|
+fn gen_empty(ops : Array[Op]) -> String {
+  let out : Array[String] = [
+    (
+      #|// Generated by gen_core.mbtx from bap_core_theory_empty.ml; edit the
+      #|// generator, not this file.
+      #|
+      #|///|
+      #|/// `Theory.Empty`: the theory in which every operation denotes the empty
+      #|/// value of the right sort (the sort of the result is computed from the
+      #|/// sorts of the arguments, which are evaluated when needed).
+      #|///
+      #|/// The empty theory is the base of all theories: a theory that provides
+      #|/// only some operations is written as `{ ..Core::empty(), ... }`.
+      #|pub fn Core::empty() -> Core {
+      #|  empty_core
+      #|}
+      #|
+      #|///|
+      #|let empty_core : Core = {
+    ),
+  ]
+  for op in ops {
+    out.push("  \{op.name}: \{empty_body(op)},")
+  }
+  out.push("}\n")
+  out.join("\n")
+}
+
+///|
+fn gen_join(ops : Array[Op]) -> String {
+  let out : Array[String] = [
+    (
+      #|// Generated by gen_core.mbtx from `Join` in bap_core_theory_manager.ml;
+      #|// edit the generator, not this file.
+      #|
+      #|///|
+      #|/// `Theory.join`: the join of two theories (upstream `Join(P)(Q)`).
+      #|///
+      #|/// Every operation of the joined theory evaluates its term arguments
+      #|/// once, applies the operations of both theories to the (constant)
+      #|/// results and merges the two denotations (`KB.Value.merge`), so that the
+      #|/// properties provided by different theories are joined in one value of
+      #|/// the sort computed by `self`.
+      #|pub fn Core::join(self : Core, other : Core) -> Core {
+      #|  let p = self
+      #|  let q = other
+      #|  {
+    ),
+  ]
+  for op in ops {
+    if op.params.is_empty() {
+      out.push(
+        "    \{op.name}: state => (p.\{op.name})(state).merge((q.\{op.name})(state)),",
+      )
+      continue
+    }
+    let thunks : Array[(String, Kind)] = []
+    for param in op.params {
+      match param.1 {
+        P | E | PA => thunks.push(param)
+        _ => ()
+      }
+    }
+    let args = op.params.map(param => param.0).join(", ")
+    let lhs = if op.params.length() == 1 { op.params[0].0 } else { "(\{args})" }
+    let call = "(p.\{op.name})(\{args})(state).merge((q.\{op.name})(\{args})(state))"
+    if thunks.is_empty() {
+      out.push("    \{op.name}: \{lhs} => state => \{call},")
+      continue
+    }
+    let lines : Array[String] = []
+    for thunk in thunks {
+      let (name, kind) = thunk
+      match kind {
+        PA => lines.push("let \{name} = \{name}.map(x => pure_const(x(state)))")
+        P => lines.push("let \{name} = pure_const(\{name}(state))")
+        E => lines.push("let \{name} = eff_const(\{name}(state))")
+        _ => ()
+      }
+    }
+    let formatted_call = if 8 + call.length() <= 80 {
+      call
+    } else {
+      "(p.\{op.name})(\{args})(state).merge(\n          (q.\{op.name})(\{args})(state),\n        )"
+    }
+    lines.push(formatted_call)
+    let inner = lines.join("\n        ")
+    out.push(
+      "    \{op.name}: \{lhs} => {\n      state => {\n        \{inner}\n      }\n    },",
+    )
+  }
+  out.push("  }\n}\n")
+  out.join("\n")
+}
+
+///|
+async fn resolve_out_dir() -> String {
+  if @fs.exists("core_theory/gen_core.mbtx") &&
+    @fs.exists("core_theory/moon.pkg") {
+    "core_theory"
+  } else if @fs.exists("gen_core.mbtx") && @fs.exists("moon.pkg") {
+    "."
+  } else {
+    fail("could not locate core_theory directory; pass OUT_DIR explicitly")
+  }
+}
+
+///|
+fn main {
+  let args = @env.args()[1:]
+  let root = match args {
+    ["--help"] | ["-h"] => {
+      println(usage)
+      return
+    }
+    [] => resolve_out_dir()
+    [dir] => dir
+    _ => {
+      println(usage)
+      @env.exit(1)
+    }
+  }
+  let ops = build_ops()
+  @fs.write_text("\{root}/theory_core.mbt", gen_core(ops))
+  @fs.write_text("\{root}/theory_empty.mbt", gen_empty(ops))
+  @fs.write_text("\{root}/theory_join.mbt", gen_join(ops))
+}

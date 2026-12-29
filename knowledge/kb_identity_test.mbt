@@ -20,7 +20,8 @@ test "redeclaring a property with the same domain yields the same slot" {
 }
 
 ///|
-test "panic redeclaring a property with a different domain" {
+#panic
+test "redeclaring a property with a different domain" {
   let cls = kb_class("ident-conflict")
   ignore(cls.property(name=kb_name("ident-c"), domain=int_domain("ident-c")))
   // a different domain object cannot be proven to have the same type
